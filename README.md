@@ -16,8 +16,8 @@ See what fills your disks and clean the caches developer tools leave behind.
   projects your scans found, emptied for projects you have not changed in a while (conservative) or for all of
   them (full). Folders git tracks are left alone, and each folder is checked again right before it is emptied.
 
-macOS 14 or later. The engine has no Apple UI dependencies, so the `vclean` command-line tool is meant to
-reach Linux and Windows later (not built or tested there yet).
+The app needs macOS 14 or later. The engine has no Apple UI dependencies: `vclean` and the core tests also
+build and pass on Linux (glibc, Swift 6.2). Windows is not supported yet.
 
 ## Layout
 
@@ -48,6 +48,12 @@ swift test
 
 ```bash
 swift run vclean targets
+```
+
+On Linux, for instance in the official Swift image with Apple's `container` (or Docker):
+
+```bash
+container run --rm -v "$PWD":/src -w /src swift:6.2 swift test --scratch-path /tmp/build
 ```
 
 ## Command line

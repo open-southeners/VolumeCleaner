@@ -100,7 +100,8 @@ import Testing
         #expect(root.fileCount == 2)
     }
 
-    @Test func marksFoldersItCannotRead() async throws {
+    @Test(.disabled(if: getuid() == 0, "root can read any folder, so none can be made unreadable"))
+    func marksFoldersItCannotRead() async throws {
         let fixture = try Fixture()
         try fixture.file("locked/secret.bin", bytes: 50 * 1024)
         try FileManager.default.setAttributes([.posixPermissions: 0o000], ofItemAtPath: fixture.path("locked"))

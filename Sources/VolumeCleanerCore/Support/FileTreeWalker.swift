@@ -2,6 +2,7 @@
 import Darwin
 #elseif canImport(Glibc)
 import Glibc
+import CFTS
 #elseif canImport(Musl)
 import Musl
 #endif

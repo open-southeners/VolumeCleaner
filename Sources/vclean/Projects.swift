@@ -69,7 +69,7 @@ struct Projects: AsyncParsableCommand {
         let legend = Ecosystem.allCases
             .compactMap { ecosystem in index.rebuildableSizeByEcosystem[ecosystem].map { "\(ecosystem.name) \($0.byteCount)" } }
             .joined(separator: ", ")
-        print("\n\(index.projects.count) projects. Rebuildable: \(legend.isEmpty ? "none" : legend)")
+        print("\n\(Self.count(index.projects.count, "project")). Rebuildable: \(legend.isEmpty ? "none" : legend)")
     }
 
     private func cleanDependencies(of index: ProjectIndex, rootPath: String) async {
@@ -99,7 +99,7 @@ struct Projects: AsyncParsableCommand {
         let hidden = selected.count - min(top, selected.count)
         if hidden > 0 { print("… \(hidden) more (--top to list them)") }
         let folderCount = selected.reduce(0) { $0 + $1.folders.count }
-        print("\(folderCount) folders in \(selected.count) projects, \(selected.reduce(0) { $0 + $1.size }.byteCount) when scanned.")
+        print("\(Self.count(folderCount, "folder")) in \(Self.count(selected.count, "project")), \(selected.reduce(0) { $0 + $1.size }.byteCount) when scanned.")
 
         if !dryRun, !yes {
             print("Proceed? [y/N] ", terminator: "")
@@ -135,5 +135,10 @@ struct Projects: AsyncParsableCommand {
 
     private func abbreviated(_ path: String, home: String) -> String {
         path == home || path.hasPrefix(home + "/") ? "~" + path.dropFirst(home.count) : path
+    }
+
+    /// "1 project", "3 projects".
+    private static func count(_ value: Int, _ noun: String) -> String {
+        "\(value.formatted()) \(noun)\(value == 1 ? "" : "s")"
     }
 }
