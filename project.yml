@@ -1,0 +1,52 @@
+name: VolumeCleaner
+
+options:
+  bundleIdPrefix: com.opensoutheners
+  deploymentTarget:
+    macOS: "14.0"
+
+packages:
+  VolumeCleaner:
+    path: .
+
+targets:
+  VolumeCleaner:
+    type: application
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - App
+    dependencies:
+      - package: VolumeCleaner
+        product: VolumeCleanerCore
+    settings:
+      base:
+        SWIFT_VERSION: "6.0"
+        SWIFT_STRICT_CONCURRENCY: complete
+        PRODUCT_BUNDLE_IDENTIFIER: com.opensoutheners.VolumeCleaner
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+        INFOPLIST_KEY_NSHumanReadableCopyright: "© 2026 Open Southeners"
+        # Not sandboxed: scanning whole volumes and running tools such as npm
+        # or docker needs unrestricted access (plus Full Disk Access).
+        ENABLE_APP_SANDBOX: NO
+        ENABLE_HARDENED_RUNTIME: YES
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGNING_ALLOWED: YES
+        DEVELOPMENT_TEAM: ""
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+
+schemes:
+  VolumeCleaner:
+    build:
+      targets:
+        VolumeCleaner: all
+    run:
+      config: Debug
+    profile:
+      config: Release
+    archive:
+      config: Release
