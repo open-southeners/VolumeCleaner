@@ -83,3 +83,8 @@ vclean clean <id>… [--mode conservative|full] [--days N] [--dry-run] [--yes]
   access times lazily, so this errs towards keeping things.
 - **Adding a location** is one entry in `Sources/VolumeCleanerCore/Catalog/CleanupCatalog.swift`. Tests check
   that no entry can delete outside the folders it declares or touch a protected folder.
+
+## Credits
+
+- **App icon:** the drive glyph was generated with OpenAI's GPT Image (through Codex) and composed in Apple's
+  Icon Composer (`App/Resources/AppIcon.icon`).
