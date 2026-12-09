@@ -1,0 +1,280 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**.md"
+  pull_request:
+    paths-ignore:
+      - "**.md"
+  # Run by hand with the current MARKETING_VERSION to check signing and notarization
+  # without publishing a release; the signed zip is kept as the run's artifact.
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to build as a release (signed and notarized); blank for a plain build
+        type: string
+        required: false
+        default: ""
+  workflow_call:
+    inputs:
+      version:
+        type: string
+        required: false
+        default: ""
+    secrets:
+      APPLE_CERTIFICATE:
+        required: false
+      APPLE_CERTIFICATE_PASSWORD:
+        required: false
+      APPLE_ID:
+        required: false
+      APPLE_PASSWORD:
+        required: false
+      APPLE_TEAM_ID:
+        required: false
+      SPARKLE_PRIVATE_KEY:
+        required: false
+    outputs:
+      artifact-name:
+        value: ${{ jobs.build.outputs.artifact-name }}
+
+jobs:
+  build:
+    name: Build
+    runs-on: macos-26
+
+    env:
+      # Fixed, cacheable build locations; only the pinned package versions (no network
+      # resolution); no index store, which nothing in CI reads. The Release build is
+      # universal (arm64 and x86_64), packages included.
+      XCODEBUILD_FLAGS: >-
+        -project VolumeCleaner.xcodeproj
+        -derivedDataPath build/DerivedData
+        -clonedSourcePackagesDirPath build/SourcePackages
+        -disableAutomaticPackageResolution
+        COMPILER_INDEX_STORE_ENABLE=NO
+
+    outputs:
+      artifact-name: ${{ steps.package.outputs.artifact-name }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # project.yml's MARKETING_VERSION is the single source of the app's version, so
+      # every CI build reports it. A release tag must match it (ignoring any
+      # prerelease suffix such as -beta.1).
+      - name: Check app version
+        shell: bash
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          APP_VERSION="$(sed -nE 's/^ *MARKETING_VERSION: *"?([^"]+)"?$/\1/p' project.yml | head -1)"
+          if [[ -z "${APP_VERSION}" ]]; then
+            echo "::error::MARKETING_VERSION not found in project.yml"
+            exit 1
+          fi
+          echo "App version: ${APP_VERSION}"
+          if [[ -n "${VERSION}" && "${VERSION%%-*}" != "${APP_VERSION}" ]]; then
+            echo "::error::Tag ${VERSION} does not match MARKETING_VERSION ${APP_VERSION} in project.yml. Bump project.yml before tagging."
+            exit 1
+          fi
+
+      # The app icon is an Icon Composer .icon, which needs Xcode 26.
+      - name: Select Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '26'
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      # DerivedData and the package checkouts live at fixed paths inside the workspace, so
+      # a cached copy is valid on the next run: only the app's own sources rebuild. The key
+      # changes with Xcode and with the pinned package versions; within one, the newest
+      # cache from main is restored and every main build saves a fresh one.
+      - name: Compute cache key
+        id: cache-key
+        shell: bash
+        run: |
+          set -euo pipefail
+          XCODE="$(xcodebuild -version | tr '\n' ' ' | shasum | cut -c1-12)"
+          echo "prefix=xcode-${RUNNER_OS}-${RUNNER_ARCH}-${XCODE}-${{ hashFiles('App/Package.resolved') }}" >> "$GITHUB_OUTPUT"
+
+      - name: Restore build cache
+        id: cache
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            build/DerivedData
+            build/SourcePackages
+          key: ${{ steps.cache-key.outputs.prefix }}-${{ github.sha }}
+          restore-keys: |
+            ${{ steps.cache-key.outputs.prefix }}-
+
+      # The core and the CLI; the app has no test target of its own.
+      - name: Test package
+        run: swift test
+
+      # A plain Release build rather than `xcodebuild archive`: it yields the same app
+      # (stripped the same way), but reuses the cached build where archive starts over.
+      - name: Build Release
+        shell: bash
+        run: |
+          set -euo pipefail
+          # shellcheck disable=SC2086 # XCODEBUILD_FLAGS is split into arguments on purpose
+          xcodebuild \
+            -scheme VolumeCleaner \
+            -configuration Release \
+            -destination 'generic/platform=macOS' \
+            ${XCODEBUILD_FLAGS} \
+            DEPLOYMENT_POSTPROCESSING=YES \
+            build
+          # Sign and zip a copy, so the cached build folder is left as Xcode made it.
+          rm -rf build/VolumeCleaner.app
+          ditto build/DerivedData/Build/Products/Release/VolumeCleaner.app build/VolumeCleaner.app
+          echo "Architectures: $(lipo -archs build/VolumeCleaner.app/Contents/MacOS/VolumeCleaner)"
+
+      # Check that the bundled licenses match the pinned packages. Fails release builds;
+      # only warns on branch/PR builds.
+      - name: Check third-party notices
+        shell: bash
+        env:
+          VERSION: ${{ inputs.version }}
+          SOURCE_PACKAGES_DIR: build/SourcePackages
+        run: |
+          set -euo pipefail
+          python3 scripts/generate-third-party-notices.py
+          if ! git diff --quiet -- App/Resources/ThirdPartyNotices.txt; then
+            git diff --stat -- App/Resources/ThirdPartyNotices.txt
+            MESSAGE="ThirdPartyNotices.txt doesn't match App/Package.resolved. Run scripts/update-packages.sh (or scripts/generate-third-party-notices.py) and commit the result."
+            if [[ -n "${VERSION}" ]]; then
+              echo "::error::${MESSAGE}"
+              exit 1
+            fi
+            echo "::warning::${MESSAGE}"
+          fi
+
+      - name: Save build cache
+        if: github.ref == 'refs/heads/main' && steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            build/DerivedData
+            build/SourcePackages
+          key: ${{ steps.cache-key.outputs.prefix }}-${{ github.sha }}
+
+      # Release builds are signed with Developer ID, notarized and stapled, so Gatekeeper
+      # opens them without a warning. Branch and pull request builds stay ad-hoc signed.
+      - name: Import signing certificate
+        if: inputs.version != ''
+        shell: bash
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          set -euo pipefail
+          missing=()
+          for name in APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD APPLE_ID APPLE_PASSWORD APPLE_TEAM_ID; do
+            [[ -n "${!name}" ]] || missing+=("${name}")
+          done
+          if (( ${#missing[@]} )); then
+            echo "::error::Release builds sign and notarize, and these secrets are missing: ${missing[*]}"
+            exit 1
+          fi
+          KEYCHAIN="${RUNNER_TEMP}/signing.keychain-db"
+          KEYCHAIN_PASSWORD="$(uuidgen)"
+          security create-keychain -p "${KEYCHAIN_PASSWORD}" "${KEYCHAIN}"
+          security set-keychain-settings -lut 21600 "${KEYCHAIN}"
+          security unlock-keychain -p "${KEYCHAIN_PASSWORD}" "${KEYCHAIN}"
+          echo "${APPLE_CERTIFICATE}" | base64 --decode > "${RUNNER_TEMP}/developer-id.p12"
+          security import "${RUNNER_TEMP}/developer-id.p12" -k "${KEYCHAIN}" -P "${APPLE_CERTIFICATE_PASSWORD}" -T /usr/bin/codesign
+          rm -f "${RUNNER_TEMP}/developer-id.p12"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "${KEYCHAIN_PASSWORD}" "${KEYCHAIN}" > /dev/null
+          # shellcheck disable=SC2046 # one argument per keychain already listed
+          security list-keychains -d user -s "${KEYCHAIN}" $(security list-keychains -d user | tr -d '"')
+          echo "SIGN_KEYCHAIN=${KEYCHAIN}" >> "$GITHUB_ENV"
+
+      - name: Package .app into zip
+        id: package
+        shell: bash
+        env:
+          VERSION: ${{ inputs.version }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          set -euo pipefail
+          APP_PATH="build/VolumeCleaner.app"
+          if [ ! -d "${APP_PATH}" ]; then
+            echo "::error::Built app not found at ${APP_PATH}"
+            exit 1
+          fi
+          ZIP_NAME="VolumeCleaner${VERSION:+-${VERSION}}.zip"
+          if [[ -n "${VERSION}" ]]; then
+            scripts/sign-and-notarize.sh "${APP_PATH}" "${ZIP_NAME}"
+          else
+            ditto -c -k --keepParent "${APP_PATH}" "${ZIP_NAME}"
+          fi
+          ARTIFACT_NAME="VolumeCleaner-app${VERSION:+-${VERSION}}"
+          echo "zip-name=${ZIP_NAME}" >> "$GITHUB_OUTPUT"
+          echo "artifact-name=${ARTIFACT_NAME}" >> "$GITHUB_OUTPUT"
+
+      # The appcast Sparkle reads (SUFeedURL is the latest release's appcast.xml), with
+      # the zip's EdDSA signature. Prereleases get none: they never become "latest".
+      - name: Write appcast
+        if: inputs.version != '' && !contains(inputs.version, '-')
+        shell: bash
+        env:
+          VERSION: ${{ inputs.version }}
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${SPARKLE_PRIVATE_KEY}" ]]; then
+            echo "::error::Release builds sign their update for Sparkle, and the SPARKLE_PRIVATE_KEY secret is missing"
+            exit 1
+          fi
+          ZIP_NAME="VolumeCleaner-${VERSION}.zip"
+          SIGNATURE="$(printf '%s' "${SPARKLE_PRIVATE_KEY}" \
+            | build/SourcePackages/artifacts/sparkle/Sparkle/bin/sign_update --ed-key-file - -p "${ZIP_NAME}")"
+          python3 scripts/make-appcast.py "${VERSION}" "${ZIP_NAME}" "${SIGNATURE}" appcast.xml
+
+      - name: Remove signing keychain
+        if: always() && inputs.version != ''
+        shell: bash
+        run: |
+          rm -f "${RUNNER_TEMP}/developer-id.p12"
+          if [[ -n "${SIGN_KEYCHAIN:-}" ]]; then
+            security delete-keychain "${SIGN_KEYCHAIN}" || true
+          fi
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.package.outputs.artifact-name }}
+          path: |
+            ${{ steps.package.outputs.zip-name }}
+            appcast.xml
+          if-no-files-found: error
+
+  # The core and `vclean` have no Apple UI dependencies and are tested on Linux too.
+  linux:
+    name: Test on Linux
+    runs-on: ubuntu-latest
+    container: swift:6.2
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Test package
+        run: swift test

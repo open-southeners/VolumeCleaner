@@ -19,6 +19,25 @@ See what fills your disks and clean the caches developer tools leave behind.
 The app needs macOS 14 or later. The engine has no Apple UI dependencies: `vclean` and the core tests also
 build and pass on Linux (glibc, Swift 6.2). Windows is not supported yet.
 
+## Install
+
+With [Homebrew](https://brew.sh):
+
+```bash
+brew install --cask open-southeners/tap/volume-cleaner
+```
+
+Or download `VolumeCleaner-X.Y.Z.zip` from [Releases](https://github.com/open-southeners/VolumeCleaner/releases),
+unzip it and move VolumeCleaner.app to Applications. Releases are universal (Apple silicon and Intel), signed
+with Developer ID and notarized.
+
+## Updates
+
+The app updates itself with [Sparkle](https://sparkle-project.org): it checks the latest release (once a day
+when automatic checks are on), and **Check for Updates…** in the app menu checks at once. Downloads are
+verified against the app's signing key before they are installed. Settings has the automatic-check switch.
+With Homebrew, `brew upgrade --cask volume-cleaner` works too.
+
 ## Layout
 
 | Path | What |
@@ -55,6 +74,23 @@ On Linux, for instance in the official Swift image with Apple's `container` (or 
 ```bash
 container run --rm -v "$PWD":/src -w /src swift:6.2 swift test --scratch-path /tmp/build
 ```
+
+## Releases
+
+For maintainers. `MARKETING_VERSION` in `project.yml` is the app's only version. To release: bump it, move the
+`## [Unreleased]` entries of `CHANGELOG.md` under `## [X.Y.Z] - <date>`, commit, and push a tag `X.Y.Z` (no `v`;
+a suffix such as `-beta.1` makes a prerelease). The release workflow fails if the tag doesn't match
+`MARKETING_VERSION`, then builds a universal app, signs and notarizes it (`scripts/sign-and-notarize.sh`),
+writes the Sparkle appcast (`scripts/make-appcast.py`, not for prereleases) and publishes the release with that
+`CHANGELOG.md` section as its notes.
+
+Secrets: `APPLE_CERTIFICATE`, `APPLE_CERTIFICATE_PASSWORD`, `APPLE_ID`, `APPLE_PASSWORD`, `APPLE_TEAM_ID`
+(Developer ID signing and notarization) and `SPARKLE_PRIVATE_KEY` (signs updates) are required.
+`HOMEBREW_TAP_TOKEN` (optional) asks the tap to update the cask at once; `TELEGRAM_BOT_TOKEN` and
+`TELEGRAM_CHAT_ID` announce the release.
+
+The app's Swift packages are pinned in `App/Package.resolved`; `scripts/update-packages.sh` updates them and
+regenerates `App/Resources/ThirdPartyNotices.txt`.
 
 ## Command line
 

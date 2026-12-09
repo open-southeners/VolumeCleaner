@@ -1,0 +1,44 @@
+name: Feature request
+description: Ask for something VolumeCleaner doesn't do yet, such as a cache or tool it doesn't know.
+type: Feature
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea. If you'd like to talk it through first, start a [discussion](https://github.com/open-southeners/VolumeCleaner/discussions) instead.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you're trying to do
+      description: The task or situation, and what makes it hard today. A use case helps more than a solution.
+      placeholder: My Flutter projects keep large build folders that VolumeCleaner doesn't list.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you'd like VolumeCleaner to do
+      description: How you picture it working. For a new cache or tool, where it keeps its files and whether it has its own clean command.
+      placeholder: List `build/` and `.dart_tool/` of Flutter projects under Project dependencies.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where
+      options:
+        - Size tree or scanning
+        - Caches & Tools cleanup
+        - Project dependencies
+        - Tips
+        - Command line (vclean)
+        - Linux
+        - Installing or updating
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Anything else
+      description: Workarounds you use now, other apps that do it well, or screenshots and mockups.

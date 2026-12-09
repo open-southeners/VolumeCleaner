@@ -1,0 +1,77 @@
+name: Bug report
+description: Something in VolumeCleaner or vclean doesn't work or behaves unexpectedly.
+type: Bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please check the [open issues](https://github.com/open-southeners/VolumeCleaner/issues) first in case it's already known.
+        Security problems don't go here: report them privately, as [SECURITY.md](https://github.com/open-southeners/VolumeCleaner/blob/main/SECURITY.md) says.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected to happen instead. If a cleanup removed something it shouldn't have, say what and where.
+      placeholder: The conservative npm cleanup says it will free 2 GB, but after it finishes the size is unchanged.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The smallest set of steps that shows the problem.
+      placeholder: |
+        1. Open Caches & Tools
+        2. Choose Conservative on npm
+        3. Click Clean Up
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where
+      options:
+        - Size tree or scanning
+        - Caches & Tools cleanup
+        - Project dependencies
+        - Tips
+        - Command line (vclean)
+        - Linux
+        - Installing or updating
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: app-version
+    attributes:
+      label: VolumeCleaner version
+      description: From VolumeCleaner → About VolumeCleaner. For a `vclean` built from source, the commit instead.
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: os-version
+    attributes:
+      label: macOS version
+      description: Apple menu → About This Mac. On Linux, the distribution and `swift --version`.
+      placeholder: macOS 15.5
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: vclean command
+      description: For command-line bugs, the exact `vclean` command you ran.
+      placeholder: vclean clean npm --mode conservative --dry-run
+      render: shell
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error messages or output
+      description: The error the app shows, or the command's output. Remove paths or names you don't want to share.
+      render: text
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Drag images here if they help show the problem.
