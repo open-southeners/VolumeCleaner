@@ -1,23 +1,55 @@
-# VolumeCleaner
+<p align="center">
+  <img src="docs/images/icon.png" width="128" height="128" alt="VolumeCleaner app icon">
+</p>
 
-See what fills your disks and clean the caches developer tools leave behind.
+<h1 align="center">VolumeCleaner</h1>
 
-- **Size tree** of any volume or folder, heaviest entries first at every level (in the spirit of TreeSize).
-- **Known locations** (npm, Yarn, pnpm, Bun, Composer, Homebrew, CocoaPods, pip, SwiftPM, Go, Cargo, Gradle,
-  Maven, Docker, Apple's `container`, Xcode, simulators, Playwright and more) with their size on disk and two
-  ways to clean each:
-  - **Conservative** removes only what has not been used for a while (30 days by default).
-  - **Full** removes everything that can be downloaded or rebuilt.
+<p align="center">
+  See what fills your disks and clean the caches developer tools leave behind.
+</p>
 
-  Both show what they would free before you run them, and the numbers update when a cleanup finishes.
-  Where a tool has its own command (`npm cache clean`, `brew cleanup`, `docker system prune`…) that command is
-  used; plain deletion is the fallback.
-- **Project dependencies**: the `node_modules`, `vendor`, `target`, `Pods`, `.build`, `.venv`… folders of the
-  projects your scans found, emptied for projects you have not changed in a while (conservative) or for all of
-  them (full). Folders git tracks are left alone, and each folder is checked again right before it is emptied.
+<p align="center">
+  <img src="docs/images/size-tree.png" width="760" alt="The size tree of a Developer folder: projects sorted by size, coloured dots for their ecosystems, a Rust target folder tagged, and ecosystem totals above the list">
+</p>
 
-The app needs macOS 14 or later. The engine has no Apple UI dependencies: `vclean` and the core tests also
-build and pass on Linux (glibc, Swift 6.2). Windows is not supported yet.
+<table align="center">
+  <tr>
+    <td><img src="docs/images/caches.png" width="380" alt="Caches &amp; Tools: conservative and full totals, project dependencies, and each package manager's cache with what each cleanup would free"></td>
+    <td><img src="docs/images/tips.png" width="380" alt="Tips: removing dependencies from projects untouched for months, and installing Python environments from one cache with uv, each listing the folders it found"></td>
+  </tr>
+</table>
+
+A size tree for any volume or folder, in the spirit of TreeSize, plus a catalog of the caches and build folders that
+developer tools recreate on their own, with a safe way to clean each. The app needs macOS 14 or later and runs
+on Apple silicon and Intel. The same engine powers `vclean`, a command-line tool that also runs on Linux.
+
+## Features
+
+### Size tree
+- Any volume or folder, heaviest entries first at every level, with share of parent, file count and last change
+- Project folders marked with their ecosystem's colour (JavaScript, Rust, Apple platforms, Python, PHP, Go…),
+  rebuildable folders such as `node_modules` or `target` tagged, and a filter for one ecosystem at a time
+- Show in Finder and Move to Trash from the context menu
+
+### Caches & Tools
+- Known locations (npm, Yarn, pnpm, Bun, Composer, Homebrew, CocoaPods, pip, SwiftPM, Go, Cargo, Gradle, Maven,
+  Docker, Apple's `container`, Xcode, simulators, Playwright and more) with their size on disk
+- **Conservative** cleanup removes only what has not been used for a while (30 days by default); **Full**
+  removes everything that can be downloaded or rebuilt. Both show what they would free before you run them,
+  and the numbers update when a cleanup finishes
+- Where a tool has its own command (`npm cache clean`, `brew cleanup`, `docker system prune`…) that command is
+  used; plain deletion is the fallback
+
+### Project dependencies
+- The `node_modules`, `vendor`, `target`, `Pods`, `.build`, `.venv`… folders of the projects your scans found,
+  emptied for projects you have not changed in a while (conservative) or for all of them (full)
+- Folders git tracks are left alone, and each folder is checked again right before it is emptied
+
+### Tips
+- Suggestions from what a scan finds: one package store shared by Bun, npm or Yarn projects (such as
+  `globalStore = true` in `~/.bunfig.toml`), one Cargo `target` folder for all Rust projects, Python
+  environments from uv's cache, old Xcode archives, and projects you haven't touched in months
+- Each tip lists the folders it found, with a way to jump to them in the size tree
 
 ## Install
 
@@ -122,6 +154,8 @@ vclean clean <id>… [--mode conservative|full] [--days N] [--dry-run] [--yes]
 
 ## Credits
 
+- **[Sparkle](https://sparkle-project.org)** for in-app updates (MIT; its license ships in the app under
+  Settings).
 - **App icon:** the drive glyph was generated with OpenAI's GPT Image (through Codex) and composed in Apple's
   Icon Composer (`App/Resources/AppIcon.icon`).
 
