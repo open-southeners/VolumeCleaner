@@ -88,3 +88,7 @@ vclean clean <id>… [--mode conservative|full] [--days N] [--dry-run] [--yes]
 
 - **App icon:** the drive glyph was generated with OpenAI's GPT Image (through Codex) and composed in Apple's
   Icon Composer (`App/Resources/AppIcon.icon`).
+
+## License
+
+MIT. See [LICENSE](LICENSE).
