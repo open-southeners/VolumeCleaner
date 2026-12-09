@@ -1,0 +1,23 @@
+# Changes to these paths need a review from the maintainer before they can be
+# merged into main.
+
+# CI, releases, templates and this file
+/.github/                    @d8vjork
+
+# Project policies
+/CONTRIBUTING.md             @d8vjork
+/CODE_OF_CONDUCT.md          @d8vjork
+/SECURITY.md                 @d8vjork
+/LICENSE                     @d8vjork
+
+# Build settings, dependencies and release scripts
+/project.yml                 @d8vjork
+/Package.swift               @d8vjork
+/Package.resolved            @d8vjork
+/App/Package.resolved        @d8vjork
+/App/Resources/Info.plist    @d8vjork
+/scripts/                    @d8vjork
+
+# What the app may delete
+/Sources/VolumeCleanerCore/Catalog/ @d8vjork
+/Sources/VolumeCleanerCore/Cleaning/ @d8vjork

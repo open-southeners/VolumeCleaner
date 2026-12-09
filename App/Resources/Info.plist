@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "https://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Merged with the keys Xcode generates (GENERATE_INFOPLIST_FILE); only what it can't generate lives here. -->
+	<key>NSHumanReadableCopyright</key>
+	<string>Copyright © 2026 Open Southeners</string>
+	<!-- Sparkle: the appcast the latest release publishes, and the key its downloads are signed with. -->
+	<key>SUFeedURL</key>
+	<string>https://github.com/open-southeners/VolumeCleaner/releases/latest/download/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>$(SPARKLE_PUBLIC_ED_KEY)</string>
+</dict>
+</plist>

@@ -4,10 +4,26 @@ options:
   bundleIdPrefix: com.opensoutheners
   deploymentTarget:
     macOS: "14.0"
+  # The app's package versions are pinned in the committed App/Package.resolved (see
+  # scripts/update-packages.sh); put them where Xcode reads them. The root
+  # Package.resolved belongs to the SwiftPM package (`swift build`, `swift test`).
+  postGenCommand: mkdir -p VolumeCleaner.xcodeproj/project.xcworkspace/xcshareddata/swiftpm && cp App/Package.resolved VolumeCleaner.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+
+settings:
+  base:
+    # The app's version, and the only place it is set. Release tags must match it.
+    MARKETING_VERSION: "0.1.0"
+    # Sparkle compares CFBundleVersion to decide whether a release is newer, so the build
+    # number follows the version.
+    CURRENT_PROJECT_VERSION: $(MARKETING_VERSION)
 
 packages:
   VolumeCleaner:
     path: .
+  # In-app updates from the appcast each release publishes (see scripts/make-appcast.py).
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    from: 2.7.0
 
 targets:
   VolumeCleaner:
@@ -15,18 +31,27 @@ targets:
     platform: macOS
     deploymentTarget: "14.0"
     sources:
-      - App
+      - path: App
+        excludes:
+          # Read by XcodeGen's postGenCommand, not part of the app.
+          - Package.resolved
     dependencies:
       - package: VolumeCleaner
         product: VolumeCleanerCore
+      - package: Sparkle
     settings:
       base:
         SWIFT_VERSION: "6.0"
         SWIFT_STRICT_CONCURRENCY: complete
         PRODUCT_BUNDLE_IDENTIFIER: com.opensoutheners.VolumeCleaner
+        # Generated keys merged with App/Resources/Info.plist (Sparkle's feed and key,
+        # the copyright).
         GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: App/Resources/Info.plist
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
-        INFOPLIST_KEY_NSHumanReadableCopyright: "© 2026 Open Southeners"
+        # Sparkle's EdDSA public key (generate_keys), checked against each update's
+        # signature. Empty: the build doesn't update itself.
+        SPARKLE_PUBLIC_ED_KEY: "pvl2wdRJexXvKpmmZadFWGKtaSBQOMkzv577kbYmG/U="
         # Not sandboxed: scanning whole volumes and running tools such as npm
         # or docker needs unrestricted access (plus Full Disk Access).
         ENABLE_APP_SANDBOX: NO
@@ -36,9 +61,7 @@ targets:
         CODE_SIGNING_REQUIRED: NO
         CODE_SIGNING_ALLOWED: YES
         DEVELOPMENT_TEAM: ""
-        MARKETING_VERSION: "0.1.0"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        CURRENT_PROJECT_VERSION: "1"
 
 schemes:
   VolumeCleaner:

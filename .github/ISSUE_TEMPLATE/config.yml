@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and ideas
+    url: https://github.com/open-southeners/VolumeCleaner/discussions
+    about: Ask how to do something, or talk an idea through before requesting it.
+  - name: Report a security vulnerability
+    url: https://github.com/open-southeners/VolumeCleaner/security/advisories/new
+    about: Report it privately to the maintainers, not in a public issue.

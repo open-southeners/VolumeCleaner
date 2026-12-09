@@ -27,6 +27,8 @@ struct SettingsView: View {
             } footer: {
                 Text("Tips are based on what a scan finds. Other tools are suggested where one stores the same things more compactly. A project is dormant when none of its files outside rebuildable folders changed for this long.")
             }
+            UpdatesSection()
+            LicensesSection()
         }
         .formStyle(.grouped)
         .frame(width: 440)
