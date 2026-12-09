@@ -110,7 +110,13 @@ final class ScanSession {
         scanTask = Task {
             let clock = ContinuousClock()
             let start = clock.now
-            let result = await Result { try await scanner.scan(path, progress: progress) }
+            // Result's async initializer needs Swift 6.3; Xcode 26 builds the release.
+            let result: Result<FileNode, any Error>
+            do {
+                result = .success(try await scanner.scan(path, progress: progress))
+            } catch {
+                result = .failure(error)
+            }
             guard id == scanID else { return }
             switch result {
             case .success(let node):
