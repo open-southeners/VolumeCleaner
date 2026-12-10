@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- New app icon: a white drive with a mint storage bar on a dark tile, matching the other Open Southeners Mac apps.
+
 ## [0.1.0] - 2026-12-09
 
 The first release of VolumeCleaner: see what fills your disks and clean the caches developer tools leave behind.
