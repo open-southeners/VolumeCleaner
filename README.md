@@ -116,8 +116,9 @@ a suffix such as `-beta.1` makes a prerelease). The release workflow fails if th
 writes the Sparkle appcast (`scripts/make-appcast.py`, not for prereleases) and publishes the release with that
 `CHANGELOG.md` section as its notes.
 
-Secrets: `APPLE_CERTIFICATE`, `APPLE_CERTIFICATE_PASSWORD`, `APPLE_ID`, `APPLE_PASSWORD`, `APPLE_TEAM_ID`
-(Developer ID signing and notarization) and `SPARKLE_PRIVATE_KEY` (signs updates) are required.
+Secrets: `APPLE_CERTIFICATE`, `APPLE_CERTIFICATE_PASSWORD`, `APPLE_TEAM_ID`, `APPLE_NOTARY_KEY_BASE64`
+and the variables `APPLE_NOTARY_KEY_ID` and `APPLE_NOTARY_ISSUER_ID` (Developer ID signing, and notarization
+with an App Store Connect API key) and `SPARKLE_PRIVATE_KEY` (signs updates) are required.
 `HOMEBREW_TAP_TOKEN` (optional) asks the tap to update the cask at once; `TELEGRAM_BOT_TOKEN` and
 `TELEGRAM_CHAT_ID` announce the release.
 
