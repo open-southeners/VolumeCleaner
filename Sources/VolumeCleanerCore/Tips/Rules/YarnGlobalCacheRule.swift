@@ -25,17 +25,23 @@ public struct YarnGlobalCacheRule: TipRule {
 
         return Tip(
             id: id, kind: kind, ecosystem: .node,
-            title: "Let Yarn projects share one package cache",
-            detail: "\(evidence.count) Yarn projects keep their own package cache in .yarn/cache, which Yarn does "
-                + "when `enableGlobalCache` is off. With it on, the default, packages are cached once in Yarn's "
-                + "global folder for every project.",
+            title: localized("Let Yarn projects share one package cache"),
+            detail: localized("""
+                \(evidence.count) Yarn projects keep their own package cache in .yarn/cache, which Yarn does \
+                when `enableGlobalCache` is off. With it on, the default, packages are cached once in Yarn's \
+                global folder for every project.
+                """),
             involvedSize: total, evidence: evidence,
-            snippet: .config(file: ".yarnrc.yml in each project", text: "enableGlobalCache: true"),
+            snippet: .config(file: localized(".yarnrc.yml in each project"), text: "enableGlobalCache: true"),
             caveats: [
-                "Projects that commit .yarn/cache to git on purpose (zero-installs, or an offline mirror) rely on "
-                    + "it being there: leave those as they are.",
-                "Run `yarn install` in the project after the change so its packages are fetched into the "
-                    + "shared cache.",
+                localized("""
+                    Projects that commit .yarn/cache to git on purpose (zero-installs, or an offline mirror) rely on \
+                    it being there: leave those as they are.
+                    """),
+                localized("""
+                    Run `yarn install` in the project after the change so its packages are fetched into the \
+                    shared cache.
+                    """),
             ],
             learnMore: "https://yarnpkg.com/configuration/yarnrc#enableGlobalCache"
         )

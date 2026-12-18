@@ -32,25 +32,35 @@ public struct CargoSharedTargetRule: TipRule {
         let sharedFolder = PathUtilities.join(environment.expand(cargoHome), "target")
         return Tip(
             id: id, kind: kind, ecosystem: .rust,
-            title: "Build all Cargo projects into one target folder",
-            detail: "\(evidence.count) Cargo projects each keep their build output in their own target folder, "
-                + "and Cargo does not remove old build output on its own. With `target-dir` set in your user "
-                + "configuration, every project builds into one folder you can measure and clear in one go.",
+            title: localized("Build all Cargo projects into one target folder"),
+            detail: localized("""
+                \(evidence.count) Cargo projects each keep their build output in their own target folder, \
+                and Cargo does not remove old build output on its own. With `target-dir` set in your user \
+                configuration, every project builds into one folder you can measure and clear in one go.
+                """),
             involvedSize: total, evidence: evidence,
             snippet: .config(
                 file: PathUtilities.join(cargoHome, "config.toml"),
                 text: "[build]\ntarget-dir = \"\(sharedFolder)\""
             ),
             caveats: [
-                "`cargo clean` without options deletes the whole target folder, which then holds the build output "
-                    + "of every project.",
-                "Binaries end up in the shared folder instead of each project's target/debug or target/release; "
-                    + "scripts that expect them there need the new path.",
-                "`CARGO_TARGET_DIR` and a project's own .cargo/config.toml take precedence over this setting.",
-                "With Cargo 1.91 or later, `build-dir` instead moves only the intermediate build files and leaves "
-                    + "the final binaries in each project.",
-                "Existing target folders are not moved or removed; delete them once the projects have been built "
-                    + "again.",
+                localized("""
+                    `cargo clean` without options deletes the whole target folder, which then holds the build output \
+                    of every project.
+                    """),
+                localized("""
+                    Binaries end up in the shared folder instead of each project's target/debug or target/release; \
+                    scripts that expect them there need the new path.
+                    """),
+                localized("`CARGO_TARGET_DIR` and a project's own .cargo/config.toml take precedence over this setting."),
+                localized("""
+                    With Cargo 1.91 or later, `build-dir` instead moves only the intermediate build files and leaves \
+                    the final binaries in each project.
+                    """),
+                localized("""
+                    Existing target folders are not moved or removed; delete them once the projects have been built \
+                    again.
+                    """),
             ],
             learnMore: "https://doc.rust-lang.org/cargo/reference/config.html#buildtarget-dir"
         )

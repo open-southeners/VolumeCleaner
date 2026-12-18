@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import VolumeCleanerCore
 
-@Suite struct ProjectDependenciesTests {
+@Suite(.englishText) struct ProjectDependenciesTests {
     private static let kilobyte = 1024
     /// Fixture folders are a few hundred kilobytes; real ones are megabytes.
     private static let minimum: Int64 = 50 * 1024

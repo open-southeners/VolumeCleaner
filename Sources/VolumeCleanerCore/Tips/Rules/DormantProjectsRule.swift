@@ -22,17 +22,26 @@ public struct DormantProjectsRule: TipRule {
         guard total >= Self.minimumTotalSize else { return nil }
 
         let days = input.environment.dormantDays
-        let projectCount = projects.count == 1 ? "1 project has" : "\(projects.count) projects have"
         return Tip(
             id: id, kind: kind, ecosystem: nil,
-            title: "Remove installed dependencies from projects you have not touched in a while",
-            detail: "\(projectCount) not changed in more than \(days) days but still hold dependency and build "
-                + "folders. Their package managers and build tools recreate these folders when you install or "
-                + "build the project again.",
+            title: localized("Remove installed dependencies from projects you have not touched in a while"),
+            // Two numbers in one sentence can't vary by the first alone, so one
+            // project has a sentence of its own.
+            detail: projects.count == 1
+                ? localized("""
+                    One project has not changed in more than \(days) days but still holds dependency and build \
+                    folders. Its package manager and build tools recreate these folders when you install or build \
+                    the project again.
+                    """)
+                : localized("""
+                    \(projects.count) projects have not changed in more than \(days) days but still hold dependency \
+                    and build folders. Their package managers and build tools recreate these folders when you install \
+                    or build the project again.
+                    """),
             involvedSize: total, evidence: evidence,
             caveats: [
-                "Reinstalling downloads the packages again, and without a lockfile can pick newer versions.",
-                "A project counts as unchanged by its own files, not by the dependency and build folders.",
+                localized("Reinstalling downloads the packages again, and without a lockfile can pick newer versions."),
+                localized("A project counts as unchanged by its own files, not by the dependency and build folders."),
             ]
         )
     }

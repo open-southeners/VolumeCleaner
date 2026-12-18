@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import VolumeCleanerCore
 
-@Suite struct UnusedSweepTests {
+@Suite(.englishText) struct UnusedSweepTests {
     @Test func judgesFilesOneByOne() throws {
         let fixture = try Fixture()
         try fixture.file("cache/old.zip", bytes: 100 * 1024)
@@ -51,7 +51,7 @@ import Testing
     }
 }
 
-@Suite struct FileRemoverTests {
+@Suite(.englishText) struct FileRemoverTests {
     @Test(arguments: ["/", "/Users", "/Users/someone", "/Users/someone/Library", "/Users/someone/Documents",
                       "/Users/someone/Library/Caches", "/Users/someone/Library/Caches/", "/tmp", "relative/path"])
     func refusesProtectedLocations(path: String) {
@@ -75,7 +75,7 @@ import Testing
     }
 }
 
-@Suite struct CleanupEngineTests {
+@Suite(.englishText) struct CleanupEngineTests {
     private func cacheTarget(command: ToolCommand? = nil) -> CleanupTarget {
         CleanupTarget(
             id: "demo", name: "Demo", category: .packageManagers, summary: "", tool: command?.tool,
@@ -214,7 +214,7 @@ import Testing
     }
 }
 
-@Suite struct CatalogTests {
+@Suite(.englishText) struct CatalogTests {
     @Test func idsAreUniqueAndEveryPathIsUnderHome() {
         let ids = CleanupCatalog.all.map(\.id)
         #expect(Set(ids).count == ids.count)
@@ -272,7 +272,7 @@ import Testing
     }
 }
 
-@Suite struct CommandRunnerTests {
+@Suite(.englishText) struct CommandRunnerTests {
     @Test func runsARealCommandAndCapturesBothStreams() async {
         let result = await ProcessCommandRunner().run("/bin/sh", arguments: ["-c", "echo out; echo err >&2; exit 3"], timeout: .seconds(10))
         #expect(result.exitCode == 3)

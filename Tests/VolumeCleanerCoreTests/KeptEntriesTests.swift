@@ -4,7 +4,7 @@ import Testing
 
 /// Bun's global store: projects' node_modules link into `cache/links`, so no
 /// cleanup of the cache may remove it or count it as freeable.
-@Suite struct KeptEntriesTests {
+@Suite(.englishText) struct KeptEntriesTests {
     private let bun = CleanupCatalog.target(withID: "bun")!
 
     private func populate(_ fixture: Fixture) throws {

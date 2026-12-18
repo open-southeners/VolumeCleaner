@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import VolumeCleanerCore
 
-@Suite struct TipEngineTests {
+@Suite(.englishText) struct TipEngineTests {
     private typealias T = TipTree
 
     /// Rust build output, npm projects and dormant projects: three tips of

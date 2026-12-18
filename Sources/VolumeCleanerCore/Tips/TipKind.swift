@@ -9,9 +9,9 @@ public enum TipKind: String, Sendable, CaseIterable, Codable {
 
     public var name: String {
         switch self {
-        case .setting: "Setting"
-        case .alternative: "Alternative"
-        case .review: "Review"
+        case .setting: localized("Setting")
+        case .alternative: localized("Alternative")
+        case .review: localized("Review")
         }
     }
 }

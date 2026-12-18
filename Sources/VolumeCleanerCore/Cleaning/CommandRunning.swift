@@ -45,7 +45,7 @@ public struct NoCommandRunner: CommandRunning {
     public init() {}
     public func locate(_ tool: String) async -> String? { nil }
     public func run(_ executable: String, arguments: [String], timeout: Duration) async -> CommandResult {
-        CommandResult(exitCode: -1, standardError: "Running external tools is disabled.")
+        CommandResult(exitCode: -1, standardError: localized("Running external tools is disabled."))
     }
 }
 
@@ -159,7 +159,7 @@ enum Subprocess {
         guard let output = try? FileHandle(forWritingTo: outputURL),
               let error = try? FileHandle(forWritingTo: errorURL)
         else {
-            return CommandResult(exitCode: -1, standardError: "Could not capture the command's output.")
+            return CommandResult(exitCode: -1, standardError: localized("Could not capture the command's output."))
         }
         defer {
             try? output.close()
@@ -201,10 +201,10 @@ enum Subprocess {
         let standardOutput = (try? String(contentsOf: outputURL, encoding: .utf8)) ?? ""
         var standardError = (try? String(contentsOf: errorURL, encoding: .utf8)) ?? ""
         guard let status else {
-            return CommandResult(exitCode: -1, standardError: "Could not start \(executable).")
+            return CommandResult(exitCode: -1, standardError: localized("Could not start \(executable)."))
         }
         if timedOut.withLock({ $0 }) {
-            standardError += "\nStopped after \(timeout.components.seconds) seconds without finishing."
+            standardError += "\n" + localized("Stopped after \(timeout.components.seconds) seconds without finishing.")
             return CommandResult(exitCode: -1, standardOutput: standardOutput, standardError: standardError)
         }
         return CommandResult(exitCode: status, standardOutput: standardOutput, standardError: standardError)
