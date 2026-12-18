@@ -1045,6 +1045,46 @@
         }
       }
     },
+    "AI coding agents" : {
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agents de programació amb IA"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KI-Coding-Agenten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agentes de programación con IA"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agents de programmation IA"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agenti di programmazione IA"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agentes de programação com IA"
+          }
+        }
+      }
+    },
     "Alternative" : {
       "localizations" : {
         "ca" : {
@@ -3309,28 +3349,28 @@
     },
     "Empties the dependency and build folders of one project whose files have not changed in the last %lld days. Its package manager and build tools recreate them on the next install or build." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vacía las carpetas de dependencias y de compilación de un proyecto cuyos archivos no han cambiado en los últimos %lld días. Su gestor de paquetes y sus herramientas de compilación las vuelven a crear en la próxima instalación o compilación."
-          }
-        },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buida les carpetes de dependències i de compilació d’un projecte els fitxers del qual no han canviat els últims %lld dies. El seu gestor de paquets i les seves eines de compilació les tornen a crear en la propera instal·lació o compilació."
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vide les dossiers de dépendances et de compilation d’un projet dont les fichiers n’ont pas changé depuis %lld jours. Son gestionnaire de paquets et ses outils de compilation les recréent à la prochaine installation ou compilation."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Leert die Abhängigkeits- und Build-Ordner eines Projekts, dessen Dateien sich in den letzten %lld Tagen nicht geändert haben. Sein Paketmanager und seine Build-Tools erstellen sie bei der nächsten Installation oder dem nächsten Build neu."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vacía las carpetas de dependencias y de compilación de un proyecto cuyos archivos no han cambiado en los últimos %lld días. Su gestor de paquetes y sus herramientas de compilación las vuelven a crear en la próxima instalación o compilación."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vide les dossiers de dépendances et de compilation d’un projet dont les fichiers n’ont pas changé depuis %lld jours. Son gestionnaire de paquets et ses outils de compilation les recréent à la prochaine installation ou compilation."
           }
         },
         "it" : {
@@ -4279,28 +4319,28 @@
     },
     "One project has not changed in more than %lld days but still holds dependency and build folders. Its package manager and build tools recreate these folders when you install or build the project again." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Un proyecto lleva más de %lld días sin cambios pero aún contiene carpetas de dependencias y de compilación. Su gestor de paquetes y sus herramientas de compilación vuelven a crear estas carpetas cuando instalas o compilas el proyecto de nuevo."
-          }
-        },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Un projecte no ha canviat en més de %lld dies però encara té carpetes de dependències i de compilació. El seu gestor de paquets i les seves eines de compilació tornen a crear aquestes carpetes quan tornes a instal·lar o compilar el projecte."
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Un projet n’a pas changé depuis plus de %lld jours mais contient encore des dossiers de dépendances et de compilation. Son gestionnaire de paquets et ses outils de compilation recréent ces dossiers lorsque vous installez ou compilez à nouveau le projet."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ein Projekt wurde seit mehr als %lld Tagen nicht geändert, enthält aber noch Abhängigkeits- und Build-Ordner. Sein Paketmanager und seine Build-Tools erstellen diese Ordner neu, wenn du das Projekt erneut installierst oder buildest."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un proyecto lleva más de %lld días sin cambios pero aún contiene carpetas de dependencias y de compilación. Su gestor de paquetes y sus herramientas de compilación vuelven a crear estas carpetas cuando instalas o compilas el proyecto de nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un projet n’a pas changé depuis plus de %lld jours mais contient encore des dossiers de dépendances et de compilation. Son gestionnaire de paquets et ses outils de compilation recréent ces dossiers lorsque vous installez ou compilez à nouveau le projet."
           }
         },
         "it" : {
@@ -4353,6 +4393,86 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gerenciadores de pacotes"
+          }
+        }
+      }
+    },
+    "Past and archived conversations, and logs. Settings, generated images and the downloaded runtime are kept." : {
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Converses anteriors i arxivades, i registres. Es conserven la configuració, les imatges generades i l’entorn d’execució descarregat."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frühere und archivierte Unterhaltungen sowie Protokolle. Einstellungen, erzeugte Bilder und die geladene Laufzeitumgebung bleiben erhalten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conversaciones anteriores y archivadas, y registros. Se conservan los ajustes, las imágenes generadas y el entorno de ejecución descargado."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conversations passées et archivées, et journaux. Les réglages, les images générées et l’environnement d’exécution téléchargé sont conservés."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conversazioni passate e archiviate, e log. Le impostazioni, le immagini generate e il runtime scaricato vengono mantenuti."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conversas anteriores e arquivadas, e logs. Os ajustes, as imagens geradas e o ambiente de execução baixado são mantidos."
+          }
+        }
+      }
+    },
+    "Past conversations, the file versions kept to rewind them, and debug logs. Settings, memory and plugins are kept." : {
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Converses anteriors, les versions dels fitxers desades per rebobinar-les i els registres de depuració. Es conserven la configuració, la memòria i els complements."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frühere Unterhaltungen, die zum Zurückspulen gesicherten Dateiversionen und Debug-Protokolle. Einstellungen, Gedächtnis und Plug-ins bleiben erhalten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conversaciones anteriores, las versiones de archivos guardadas para rebobinarlas y los registros de depuración. Se conservan los ajustes, la memoria y los plugins."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conversations passées, les versions de fichiers gardées pour les rembobiner et les journaux de débogage. Les réglages, la mémoire et les plug-ins sont conservés."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conversazioni passate, le versioni dei file salvate per riavvolgerle e i log di debug. Le impostazioni, la memoria e i plugin vengono mantenuti."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conversas anteriores, as versões de arquivos guardadas para retrocedê-las e os logs de depuração. Os ajustes, a memória e os plug-ins são mantidos."
           }
         }
       }
@@ -4877,6 +4997,86 @@
         }
       }
     },
+    "Removes conversations that have not been continued recently, so they can no longer be resumed." : {
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina les converses que no s’han continuat recentment, així que ja no es podran reprendre."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entfernt Unterhaltungen, die in letzter Zeit nicht fortgesetzt wurden; sie lassen sich danach nicht mehr fortsetzen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina las conversaciones que no se han continuado recientemente, así que ya no se podrán retomar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprime les conversations qui n’ont pas été poursuivies récemment ; elles ne pourront plus être reprises."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimuove le conversazioni non proseguite di recente, che quindi non potranno più essere riprese."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove as conversas que não foram continuadas recentemente, então elas não poderão mais ser retomadas."
+          }
+        }
+      }
+    },
+    "Removes conversations that have not been continued recently, so they can no longer be resumed. Each project's memory is kept." : {
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina les converses que no s’han continuat recentment, així que ja no es podran reprendre. Es conserva la memòria de cada projecte."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entfernt Unterhaltungen, die in letzter Zeit nicht fortgesetzt wurden; sie lassen sich danach nicht mehr fortsetzen. Das Gedächtnis jedes Projekts bleibt erhalten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina las conversaciones que no se han continuado recientemente, así que ya no se podrán retomar. Se conserva la memoria de cada proyecto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprime les conversations qui n’ont pas été poursuivies récemment ; elles ne pourront plus être reprises. La mémoire de chaque projet est conservée."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimuove le conversazioni non proseguite di recente, che quindi non potranno più essere riprese. La memoria di ogni progetto viene mantenuta."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove as conversas que não foram continuadas recentemente, então elas não poderão mais ser retomadas. A memória de cada projeto é mantida."
+          }
+        }
+      }
+    },
     "Removes crates and git checkouts that have not been used recently." : {
       "localizations" : {
         "ca" : {
@@ -5157,6 +5357,126 @@
         }
       }
     },
+    "Removes every past conversation, so none can be resumed. Each project's memory is kept. Quit Claude Code first." : {
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina totes les converses anteriors, així que no se’n podrà reprendre cap. Es conserva la memòria de cada projecte. Surt primer de Claude Code."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entfernt alle früheren Unterhaltungen; keine lässt sich danach fortsetzen. Das Gedächtnis jedes Projekts bleibt erhalten. Beende zuerst Claude Code."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina todas las conversaciones anteriores, así que no se podrá retomar ninguna. Se conserva la memoria de cada proyecto. Cierra antes Claude Code."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprime toutes les conversations passées ; aucune ne pourra être reprise. La mémoire de chaque projet est conservée. Quittez d’abord Claude Code."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimuove tutte le conversazioni passate, quindi nessuna potrà essere ripresa. La memoria di ogni progetto viene mantenuta. Esci prima da Claude Code."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove todas as conversas anteriores, então nenhuma poderá ser retomada. A memória de cada projeto é mantida. Feche o Claude Code antes."
+          }
+        }
+      }
+    },
+    "Removes every past conversation, so none can be resumed. Quit Codex first." : {
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina totes les converses anteriors, així que no se’n podrà reprendre cap. Surt primer de Codex."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entfernt alle früheren Unterhaltungen; keine lässt sich danach fortsetzen. Beende zuerst Codex."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina todas las conversaciones anteriores, así que no se podrá retomar ninguna. Cierra antes Codex."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprime toutes les conversations passées ; aucune ne pourra être reprise. Quittez d’abord Codex."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimuove tutte le conversazioni passate, quindi nessuna potrà essere ripresa. Esci prima da Codex."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove todas as conversas anteriores, então nenhuma poderá ser retomada. Feche o Codex antes."
+          }
+        }
+      }
+    },
+    "Removes every snapshot, so changes made in past conversations can no longer be undone from OpenCode. Provider packages are downloaded again when next needed. Quit OpenCode first." : {
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina totes les instantànies, així que els canvis fets en converses anteriors ja no es podran desfer des d’OpenCode. Els paquets dels proveïdors es tornen a descarregar quan calen. Surt primer d’OpenCode."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entfernt alle Schnappschüsse; Änderungen aus früheren Unterhaltungen lassen sich in OpenCode danach nicht mehr rückgängig machen. Anbieterpakete werden bei Bedarf erneut geladen. Beende zuerst OpenCode."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina todas las instantáneas, así que los cambios hechos en conversaciones anteriores ya no se podrán deshacer desde OpenCode. Los paquetes de los proveedores se vuelven a descargar cuando hagan falta. Cierra antes OpenCode."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprime tous les instantanés ; les modifications faites dans les conversations passées ne pourront plus être annulées depuis OpenCode. Les paquets des fournisseurs sont téléchargés à nouveau au besoin. Quittez d’abord OpenCode."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimuove tutte le istantanee, quindi le modifiche fatte nelle conversazioni passate non potranno più essere annullate da OpenCode. I pacchetti dei provider vengono scaricati di nuovo quando servono. Esci prima da OpenCode."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove todos os snapshots, então as alterações feitas em conversas anteriores não poderão mais ser desfeitas pelo OpenCode. Os pacotes dos provedores são baixados de novo quando necessário. Feche o OpenCode antes."
+          }
+        }
+      }
+    },
     "Removes everything; it is downloaded or rebuilt when next needed." : {
       "localizations" : {
         "ca" : {
@@ -5393,6 +5713,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Remove pacotes aos quais nenhum projeto neste Mac se refere mais."
+          }
+        }
+      }
+    },
+    "Removes snapshots of projects not worked on recently, old logs and unused provider packages." : {
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina les instantànies dels projectes en què no s’ha treballat recentment, els registres antics i els paquets de proveïdors que no es fan servir."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entfernt Schnappschüsse von Projekten, an denen zuletzt nicht gearbeitet wurde, alte Protokolle und ungenutzte Anbieterpakete."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina las instantáneas de los proyectos en los que no se ha trabajado recientemente, los registros antiguos y los paquetes de proveedores sin usar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprime les instantanés des projets sur lesquels personne n’a travaillé récemment, les anciens journaux et les paquets de fournisseurs inutilisés."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimuove le istantanee dei progetti su cui non si è lavorato di recente, i log vecchi e i pacchetti dei provider non usati."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove os snapshots de projetos em que não se trabalhou recentemente, os logs antigos e os pacotes de provedores sem uso."
           }
         }
       }
@@ -5953,6 +6313,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dispositivos simulados"
+          }
+        }
+      }
+    },
+    "Snapshots kept to undo the agent's changes, logs, and downloaded provider packages. Conversations and settings are kept." : {
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instantànies desades per desfer els canvis de l’agent, registres i paquets de proveïdors descarregats. Es conserven les converses i la configuració."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schnappschüsse zum Rückgängigmachen der Änderungen des Agenten, Protokolle und geladene Anbieterpakete. Unterhaltungen und Einstellungen bleiben erhalten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instantáneas guardadas para deshacer los cambios del agente, registros y paquetes de proveedores descargados. Se conservan las conversaciones y los ajustes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instantanés gardés pour annuler les modifications de l’agent, journaux et paquets de fournisseurs téléchargés. Les conversations et les réglages sont conservés."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Istantanee salvate per annullare le modifiche dell’agente, log e pacchetti dei provider scaricati. Le conversazioni e le impostazioni vengono mantenute."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Snapshots guardados para desfazer as alterações do agente, logs e pacotes de provedores baixados. As conversas e os ajustes são mantidos."
           }
         }
       }

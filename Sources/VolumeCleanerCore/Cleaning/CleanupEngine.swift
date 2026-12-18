@@ -123,6 +123,10 @@ public struct CleanupEngine: Sendable {
             let result = DiskUsage.sweep(path, unit: unit, unusedBefore: context.unusedCutoff, delete: false, except: kept)
             totals[path] = result.total
             return result.unused
+        case .removeItems(_, let depth, let kept):
+            let result = DiskUsage.sweep(path, unit: .items(depth: depth), unusedBefore: .max, delete: false, except: kept)
+            totals[path] = result.total
+            return result.unused
         case .removeRebuildable:
             // A folder the cleanup would skip frees nothing.
             guard FileRemover.rebuildableProblem(path, home: context.home) == nil else { return 0 }
@@ -175,6 +179,10 @@ public struct CleanupEngine: Sendable {
             return localized("Delete items in \(path) not used in the last \(days) days")
         case .removeUnused(let path, .items, _):
             return localized("Delete items in \(path) not used in the last \(days) days, except \(kept)")
+        case .removeItems(let path, _, let except) where except.isEmpty:
+            return localized("Delete everything in \(path)")
+        case .removeItems(let path, _, _):
+            return localized("Delete everything in \(path), except \(kept)")
         case .removeRebuildable(let path):
             return localized("Delete the contents of \(path)")
         }
@@ -262,6 +270,8 @@ public struct CleanupEngine: Sendable {
             failures = FileRemover.removeContents(of: PathUtilities.resolve(path))
         case .removeUnused(_, let unit, let kept):
             failures = DiskUsage.sweep(path, unit: unit, unusedBefore: context.unusedCutoff, delete: true, except: kept).failures
+        case .removeItems(_, let depth, let kept):
+            failures = DiskUsage.sweep(path, unit: .items(depth: depth), unusedBefore: .max, delete: true, except: kept).failures
         }
         if failures.isEmpty {
             return StepOutcome(description: description, status: .done, detail: "")

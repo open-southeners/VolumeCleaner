@@ -6,7 +6,7 @@
 /// fallback; nothing here touches data that cannot be downloaded or rebuilt,
 /// with the exceptions spelled out in each entry's `effect`.
 public enum CleanupCatalog {
-    public static let all: [CleanupTarget] = packageManagers + buildTools + containers + xcode + browsers + system
+    public static let all: [CleanupTarget] = packageManagers + buildTools + containers + xcode + browsers + aiAgents + system
 
     public static func target(withID id: String) -> CleanupTarget? {
         all.first { $0.id == id }
@@ -312,6 +312,83 @@ public enum CleanupCatalog {
             summary: localized("Downloaded versions of the Cypress app."),
             paths: ["~/Library/Caches/Cypress"],
             unit: .items(depth: 1)
+        ),
+    ]
+
+    // MARK: - AI coding agents
+
+    // Conversation history is the exception to "can be downloaded or rebuilt":
+    // each effect says that removed conversations can no longer be resumed.
+    private static let aiAgents: [CleanupTarget] = [
+        // Each project folder holds a transcript and a folder per conversation,
+        // next to the project's `memory`, which is never removed.
+        CleanupTarget(
+            id: "claude-code", name: "Claude Code", category: .aiAgents, ecosystem: nil,
+            summary: localized("Past conversations, the file versions kept to rewind them, and debug logs. Settings, memory and plugins are kept."),
+            paths: ["~/.claude/projects", "~/.claude/file-history", "~/.claude/debug", "~/Library/Caches/claude-cli-nodejs"],
+            full: CleanupPlan(
+                [
+                    .files(.removeItems("~/.claude/projects", depth: 2, except: ["memory"])),
+                    .files(.removeContents("~/.claude/file-history")),
+                    .files(.removeContents("~/.claude/debug")),
+                    .files(.removeContents("~/Library/Caches/claude-cli-nodejs")),
+                ],
+                effect: localized("Removes every past conversation, so none can be resumed. Each project's memory is kept. Quit Claude Code first.")
+            ),
+            conservative: CleanupPlan(
+                [
+                    .files(.removeUnused("~/.claude/projects", .items(depth: 2), except: ["memory"])),
+                    .files(.removeUnused("~/.claude/file-history", .items(depth: 1))),
+                    .files(.removeUnused("~/.claude/debug", .files)),
+                    .files(.removeUnused("~/Library/Caches/claude-cli-nodejs", .files)),
+                ],
+                effect: localized("Removes conversations that have not been continued recently, so they can no longer be resumed. Each project's memory is kept.")
+            )
+        ),
+        // Sessions are stored by date, one file per conversation.
+        CleanupTarget(
+            id: "codex", name: "Codex", category: .aiAgents, ecosystem: nil,
+            summary: localized("Past and archived conversations, and logs. Settings, generated images and the downloaded runtime are kept."),
+            paths: ["~/.codex/sessions", "~/.codex/archived_sessions", "~/.codex/log"],
+            full: CleanupPlan(
+                [
+                    .files(.removeContents("~/.codex/sessions")),
+                    .files(.removeContents("~/.codex/archived_sessions")),
+                    .files(.removeContents("~/.codex/log")),
+                ],
+                effect: localized("Removes every past conversation, so none can be resumed. Quit Codex first.")
+            ),
+            conservative: CleanupPlan(
+                [
+                    .files(.removeUnused("~/.codex/sessions", .files)),
+                    .files(.removeUnused("~/.codex/archived_sessions", .files)),
+                    .files(.removeUnused("~/.codex/log", .files)),
+                ],
+                effect: localized("Removes conversations that have not been continued recently, so they can no longer be resumed.")
+            )
+        ),
+        // Snapshots are a Git repository per project that OpenCode uses to undo
+        // an agent's changes; the cache holds the provider packages it installs.
+        CleanupTarget(
+            id: "opencode", name: "OpenCode", category: .aiAgents, ecosystem: nil,
+            summary: localized("Snapshots kept to undo the agent's changes, logs, and downloaded provider packages. Conversations and settings are kept."),
+            paths: ["~/.local/share/opencode/snapshot", "~/.local/share/opencode/log", "~/.cache/opencode"],
+            full: CleanupPlan(
+                [
+                    .files(.removeContents("~/.local/share/opencode/snapshot")),
+                    .files(.removeContents("~/.local/share/opencode/log")),
+                    .files(.removeContents("~/.cache/opencode")),
+                ],
+                effect: localized("Removes every snapshot, so changes made in past conversations can no longer be undone from OpenCode. Provider packages are downloaded again when next needed. Quit OpenCode first.")
+            ),
+            conservative: CleanupPlan(
+                [
+                    .files(.removeUnused("~/.local/share/opencode/snapshot", .items(depth: 1))),
+                    .files(.removeUnused("~/.local/share/opencode/log", .files)),
+                    .files(.removeUnused("~/.cache/opencode", .items(depth: 1))),
+                ],
+                effect: localized("Removes snapshots of projects not worked on recently, old logs and unused provider packages.")
+            )
         ),
     ]
 
