@@ -22,15 +22,12 @@ struct ProjectCleanupReportSummary: View {
         let done = report.steps.filter { $0.status == .done }.count
         ScrollView {
             VStack(alignment: .leading, spacing: 10) {
-                Label(
-                    done == 1 ? "Emptied 1 folder" : "Emptied \(done.formatted()) folders",
-                    systemImage: "checkmark.circle"
-                )
+                Label("Emptied \(done) folders", systemImage: "checkmark.circle")
                 ForEach(skipped, id: \.reason) { group in
                     DisclosureGroup {
                         paths(of: group.steps)
                     } label: {
-                        Label("Skipped \(group.steps.count.formatted()): \(group.reason)", systemImage: "arrow.uturn.right.circle")
+                        Label("Skipped \(group.steps.count): \(group.reason)", systemImage: "arrow.uturn.right.circle")
                     }
                 }
                 if !failed.isEmpty {
@@ -48,7 +45,7 @@ struct ProjectCleanupReportSummary: View {
                         }
                         .textSelection(.enabled)
                     } label: {
-                        Label("Failed \(failed.count.formatted())", systemImage: "xmark.octagon")
+                        Label("Failed \(failed.count)", systemImage: "xmark.octagon")
                     }
                 }
             }

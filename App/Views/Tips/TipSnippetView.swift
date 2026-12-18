@@ -9,15 +9,15 @@ struct TipSnippetView: View {
 
     private var place: String {
         switch snippet {
-        case .command: "In Terminal"
-        case .config(let file, _): "In \(file)"
+        case .command: String(localized: "In Terminal")
+        case .config(let file, _): String(localized: "In \(file)")
         }
     }
 
     private var copyLabel: String {
         switch snippet {
-        case .command: "Copy command"
-        case .config: "Copy settings"
+        case .command: String(localized: "Copy command")
+        case .config: String(localized: "Copy settings")
         }
     }
 
@@ -28,10 +28,10 @@ struct TipSnippetView: View {
                     .font(.callout)
                     .foregroundStyle(.secondary)
                 Spacer()
-                Button(isCopied ? "Copied" : "Copy", systemImage: isCopied ? "checkmark" : "doc.on.doc", action: copy)
+                Button(isCopied ? String(localized: "Copied") : String(localized: "Copy"), systemImage: isCopied ? "checkmark" : "doc.on.doc", action: copy)
                     .controlSize(.small)
                     .help(copyLabel)
-                    .accessibilityLabel(isCopied ? "Copied" : copyLabel)
+                    .accessibilityLabel(isCopied ? String(localized: "Copied") : copyLabel)
             }
             Text(snippet.text)
                 .font(.callout.monospaced())

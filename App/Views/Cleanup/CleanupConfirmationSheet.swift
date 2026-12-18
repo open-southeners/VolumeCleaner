@@ -7,6 +7,14 @@ struct CleanupConfirmationSheet: View {
     @Environment(\.dismiss) private var dismiss
     let request: CleanupRequest
 
+    private var title: String {
+        let name = request.target.name
+        return switch request.mode {
+        case .full: String(localized: "Fully clean \(name)?")
+        case .conservative: String(localized: "Clean unused data of \(name)?")
+        }
+    }
+
     private var plan: CleanupPlan? {
         request.target.plan(for: request.mode)
     }
@@ -22,7 +30,7 @@ struct CleanupConfirmationSheet: View {
         let steps = isProjectCleanup ? [] : plan.map(CleanupEngine(context: model.cleanup.context).describe) ?? []
 
         VStack(alignment: .leading, spacing: 14) {
-            Text("\(request.mode == .full ? "Fully clean" : "Clean unused data of") \(request.target.name)?")
+            Text(title)
                 .font(.title2)
                 .bold()
             Text(plan?.effect ?? "")

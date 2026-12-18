@@ -75,6 +75,10 @@ CI runs them on macOS and, in the `swift:6.2` image, on Linux.
 
 A new cache or tool is one entry in `Sources/VolumeCleanerCore/Catalog/CleanupCatalog.swift`. The tests check that no entry can delete outside the folders it declares or touch a protected folder; add a test for anything the entry does beyond that, such as its own clean command.
 
+### Text and translations
+
+Text the app shows lives in two string catalogs: `App/Resources/Localizable.xcstrings` for the app and `Sources/VolumeCleanerCore/Resources/Localizable.xcstrings` for the core (cleanup descriptions, tips, cleanup steps). In the core, wrap user-facing text in `localized("…")`; in the app, use SwiftUI's text views or `String(localized:)`. Pass a number into the sentence rather than building English plurals, and give the catalog plural forms for it. After changing text, run `scripts/sync-strings.sh` to add it to the catalogs, translate the new entries for every language, and commit both catalogs. `vclean` stays in English.
+
 ### Dependencies and licenses
 
 The SwiftPM package pins its dependencies in the root `Package.resolved` (`swift package update` changes them). The Xcode project pins the app's in `App/Package.resolved`, which `xcodegen generate` copies into the project; CI builds exactly those versions. To change them, run `scripts/update-packages.sh`, then commit `App/Package.resolved` together with the regenerated `App/Resources/ThirdPartyNotices.txt`.

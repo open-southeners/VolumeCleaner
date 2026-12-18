@@ -20,16 +20,22 @@ public struct NpmSharedStoreRule: TipRule {
 
         return Tip(
             id: id, kind: kind, ecosystem: .node,
-            title: "Keep one copy of each npm package on disk",
-            detail: "\(evidence.count) npm projects each hold a full copy of their packages in node_modules. "
-                + "pnpm stores every package file once and hard-links or clones it into each project; Bun does "
-                + "the same with its global store turned on.",
+            title: localized("Keep one copy of each npm package on disk"),
+            detail: localized("""
+                \(evidence.count) npm projects each hold a full copy of their packages in node_modules. \
+                pnpm stores every package file once and hard-links or clones it into each project; Bun does \
+                the same with its global store turned on.
+                """),
             involvedSize: total, evidence: evidence,
             caveats: [
-                "Switching a project to another package manager replaces its package-lock.json with that tool's "
-                    + "lockfile, so everyone working on it and its CI have to switch too.",
-                "Both lay out node_modules more strictly than npm: code that imports a package it never declared "
-                    + "can stop resolving.",
+                localized("""
+                    Switching a project to another package manager replaces its package-lock.json with that tool's \
+                    lockfile, so everyone working on it and its CI have to switch too.
+                    """),
+                localized("""
+                    Both lay out node_modules more strictly than npm: code that imports a package it never declared \
+                    can stop resolving.
+                    """),
             ],
             learnMore: "https://pnpm.io/motivation"
         )

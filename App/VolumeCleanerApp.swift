@@ -6,7 +6,7 @@ struct VolumeCleanerApp: App {
     @State private var updater = AppUpdater()
 
     var body: some Scene {
-        Window("VolumeCleaner", id: "main") {
+        Window(Text(verbatim: "VolumeCleaner"), id: "main") {
             ContentView()
                 .environment(model)
         }

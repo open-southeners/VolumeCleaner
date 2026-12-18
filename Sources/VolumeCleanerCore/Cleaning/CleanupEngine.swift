@@ -123,6 +123,10 @@ public struct CleanupEngine: Sendable {
             let result = DiskUsage.sweep(path, unit: unit, unusedBefore: context.unusedCutoff, delete: false, except: kept)
             totals[path] = result.total
             return result.unused
+        case .removeItems(_, let depth, let kept):
+            let result = DiskUsage.sweep(path, unit: .items(depth: depth), unusedBefore: .max, delete: false, except: kept)
+            totals[path] = result.total
+            return result.unused
         case .removeRebuildable:
             // A folder the cleanup would skip frees nothing.
             guard FileRemover.rebuildableProblem(path, home: context.home) == nil else { return 0 }
@@ -152,24 +156,36 @@ public struct CleanupEngine: Sendable {
             if otherwise.isEmpty {
                 commandLine(command)
             } else {
-                "\(commandLine(command))  (without \(command.tool): \(otherwise.map(describe).joined(separator: "; ")))"
+                // The fallbacks are separate steps, each described on its own.
+                localized("\(commandLine(command))  (without \(command.tool): \(otherwise.map(describe).joined(separator: "; ")))")
             }
         }
     }
 
     private func describe(_ operation: FileOperation) -> String {
-        let action = switch operation {
+        let days = context.unusedDays
+        // File names, not text: they stay as they are in every language.
+        let kept = operation.kept.sorted().joined(separator: ", ")
+        switch operation {
+        case .removeContents(let path, let except) where except.isEmpty:
+            return localized("Delete everything in \(path)")
         case .removeContents(let path, _):
-            "Delete everything in \(path)"
+            return localized("Delete everything in \(path), except \(kept)")
+        case .removeUnused(let path, .files, let except) where except.isEmpty:
+            return localized("Delete files in \(path) not used in the last \(days) days")
         case .removeUnused(let path, .files, _):
-            "Delete files in \(path) not used in the last \(context.unusedDays) days"
+            return localized("Delete files in \(path) not used in the last \(days) days, except \(kept)")
+        case .removeUnused(let path, .items, let except) where except.isEmpty:
+            return localized("Delete items in \(path) not used in the last \(days) days")
         case .removeUnused(let path, .items, _):
-            "Delete items in \(path) not used in the last \(context.unusedDays) days"
+            return localized("Delete items in \(path) not used in the last \(days) days, except \(kept)")
+        case .removeItems(let path, _, let except) where except.isEmpty:
+            return localized("Delete everything in \(path)")
+        case .removeItems(let path, _, _):
+            return localized("Delete everything in \(path), except \(kept)")
         case .removeRebuildable(let path):
-            "Delete the contents of \(path)"
+            return localized("Delete the contents of \(path)")
         }
-        let kept = operation.kept
-        return kept.isEmpty ? action : action + ", except \(kept.sorted().joined(separator: ", "))"
     }
 
     private func commandLine(_ command: ToolCommand) -> String {
@@ -182,7 +198,11 @@ public struct CleanupEngine: Sendable {
     /// comes back as `.planned`.
     public func clean(_ target: CleanupTarget, mode: CleanupMode, dryRun: Bool = false) async -> CleanupReport {
         guard let plan = target.plan(for: mode) else {
-            let outcome = StepOutcome(description: "No \(mode.rawValue) cleanup exists for \(target.name)", status: .skipped, detail: "")
+            let description = switch mode {
+            case .conservative: localized("No unused cleanup exists for \(target.name)")
+            case .full: localized("No full cleanup exists for \(target.name)")
+            }
+            let outcome = StepOutcome(description: description, status: .skipped, detail: "")
             return CleanupReport(targetID: target.id, mode: mode, freedBytes: 0, steps: [outcome])
         }
         if dryRun {
@@ -211,7 +231,7 @@ public struct CleanupEngine: Sendable {
         let line = commandLine(command)
         guard let executable = await context.runner.locate(command.tool) else {
             if otherwise.isEmpty {
-                return [StepOutcome(description: line, status: .skipped, detail: "\(command.tool) is not installed")]
+                return [StepOutcome(description: line, status: .skipped, detail: localized("\(command.tool) is not installed"))]
             }
             return otherwise.map(perform)
         }
@@ -239,7 +259,7 @@ public struct CleanupEngine: Sendable {
             return StepOutcome(description: description, status: .failed, detail: "\(error)")
         }
         guard EntryStat.of(path) != nil else {
-            return StepOutcome(description: description, status: .skipped, detail: "Not found")
+            return StepOutcome(description: description, status: .skipped, detail: localized("Not found"))
         }
 
         let failures: [String]
@@ -250,13 +270,15 @@ public struct CleanupEngine: Sendable {
             failures = FileRemover.removeContents(of: PathUtilities.resolve(path))
         case .removeUnused(_, let unit, let kept):
             failures = DiskUsage.sweep(path, unit: unit, unusedBefore: context.unusedCutoff, delete: true, except: kept).failures
+        case .removeItems(_, let depth, let kept):
+            failures = DiskUsage.sweep(path, unit: .items(depth: depth), unusedBefore: .max, delete: true, except: kept).failures
         }
         if failures.isEmpty {
             return StepOutcome(description: description, status: .done, detail: "")
         }
         // A cache in use can hold on to a few files; report without drowning the user.
         let shown = failures.prefix(5).joined(separator: "\n")
-        let more = failures.count > 5 ? "\n… and \(failures.count - 5) more" : ""
+        let more = failures.count > 5 ? "\n" + localized("… and \(failures.count - 5) more") : ""
         return StepOutcome(description: description, status: .failed, detail: shown + more)
     }
 }

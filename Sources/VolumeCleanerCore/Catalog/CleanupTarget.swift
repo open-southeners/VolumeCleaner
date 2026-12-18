@@ -4,6 +4,15 @@ public enum CleanupMode: String, Sendable, CaseIterable, Codable {
     case conservative
     /// Everything that can be regenerated or downloaded again.
     case full
+
+    /// The mode's name as users see it. The conservative mode is shown as
+    /// "Unused" because that is what it checks.
+    public var title: String {
+        switch self {
+        case .conservative: localized("Unused")
+        case .full: localized("Full")
+        }
+    }
 }
 
 public enum CleanupCategory: String, Sendable, CaseIterable {
@@ -14,7 +23,23 @@ public enum CleanupCategory: String, Sendable, CaseIterable {
     case containers = "Containers"
     case xcode = "Xcode & simulators"
     case browsers = "Browser test runtimes"
+    case aiAgents = "AI coding agents"
     case system = "System"
+
+    /// The category's name as users see it. The raw value stays as it is
+    /// because it identifies the category.
+    public var title: String {
+        switch self {
+        case .projects: localized("Projects")
+        case .packageManagers: localized("Package managers")
+        case .buildTools: localized("Languages & build tools")
+        case .containers: localized("Containers")
+        case .xcode: localized("Xcode & simulators")
+        case .browsers: localized("Browser test runtimes")
+        case .aiAgents: localized("AI coding agents")
+        case .system: localized("System")
+        }
+    }
 }
 
 /// A command of the tool that owns a cache, e.g. `npm cache clean --force`.
@@ -37,7 +62,12 @@ public enum FileOperation: Sendable, Equatable {
     /// Delete everything inside a folder, keeping the folder.
     case removeContents(String, except: Set<String> = [])
     /// Delete what has not been used since the conservative threshold.
+    /// `except` names entries at the level the unit judges.
     case removeUnused(String, UnusedUnit, except: Set<String> = [])
+    /// Delete every entry `depth` levels below the folder, except those named
+    /// in `except` at that level, e.g. every conversation in each project
+    /// folder but the project's memory.
+    case removeItems(String, depth: Int, except: Set<String> = [])
     /// Delete everything inside a project's dependency or build folder, such
     /// as `node_modules`, keeping the folder. Checked again when it runs: the
     /// folder must still be a real folder (not a symbolic link) whose project
@@ -46,14 +76,15 @@ public enum FileOperation: Sendable, Equatable {
 
     public var path: String {
         switch self {
-        case .removeContents(let path, _), .removeUnused(let path, _, _), .removeRebuildable(let path): path
+        case .removeContents(let path, _), .removeUnused(let path, _, _), .removeItems(let path, _, _),
+             .removeRebuildable(let path): path
         }
     }
 
     /// Entries directly inside `path` that are kept.
     public var kept: Set<String> {
         switch self {
-        case .removeContents(_, let kept), .removeUnused(_, _, let kept): kept
+        case .removeContents(_, let kept), .removeUnused(_, _, let kept), .removeItems(_, _, let kept): kept
         case .removeRebuildable: []
         }
     }

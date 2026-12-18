@@ -9,6 +9,21 @@ struct VClean: AsyncParsableCommand {
         abstract: "See what fills your disks and clean well-known caches.",
         subcommands: [Volumes.self, Scan.self, Projects.self, Targets.self, Clean.self, Tips.self]
     )
+
+    static func main() async {
+        useEnglish()
+        await main(nil)
+    }
+
+    /// vclean is English only, but the core's text follows the Mac's preferred
+    /// languages. Puts English first for this process alone (nothing is written
+    /// to the user's defaults). Must run before any text is looked up: the
+    /// language is chosen once, on the first lookup.
+    private static func useEnglish() {
+        #if canImport(Darwin)
+        UserDefaults.standard.setVolatileDomain(["AppleLanguages": ["en"]], forName: UserDefaults.argumentDomain)
+        #endif
+    }
 }
 
 extension Int64 {

@@ -17,7 +17,7 @@ public enum PackageManager: String, Sendable, CaseIterable, Codable {
         case .bun: "Bun"
         case .composer: "Composer"
         case .cargo: "Cargo"
-        case .goModules: "Go modules"
+        case .goModules: localized("Go modules")
         case .cocoapods: "CocoaPods"
         case .swiftPM: "Swift Package Manager"
         case .uv: "uv"

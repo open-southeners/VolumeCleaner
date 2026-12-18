@@ -2,17 +2,40 @@ import SwiftUI
 
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
+    @State private var language = AppLanguage.chosen
+    @State private var needsRelaunch = AppLanguage.needsRelaunch
 
     var body: some View {
         @Bindable var model = model
         @Bindable var cleanup = model.cleanup
         Form {
             Section {
+                Picker("Language", selection: $language) {
+                    Text("System default").tag(String?.none)
+                    ForEach(AppLanguage.all) { option in
+                        Text(verbatim: option.name).tag(Optional(option.code))
+                    }
+                }
+                .onChange(of: language) {
+                    AppLanguage.chosen = language
+                    needsRelaunch = AppLanguage.needsRelaunch
+                }
+                if needsRelaunch {
+                    LabeledContent("VolumeCleaner changes language when it starts again.") {
+                        Button("Relaunch", action: AppLanguage.relaunch)
+                    }
+                }
+            } header: {
+                Text("Language")
+            } footer: {
+                Text("System default follows the order of languages in System Settings.")
+            }
+            Section {
                 Stepper("Unused for \(cleanup.unusedDays) days", value: $cleanup.unusedDays, in: 7...365)
             } header: {
-                Text("Conservative cleanup")
+                Text("Unused cleanup")
             } footer: {
-                Text("A conservative clean only removes what has not been read or changed for this long. Where a tool decides for itself what is unused, its own rules apply.")
+                Text("The Unused cleanup only takes what has not been read or changed for this long. Where a tool decides for itself what is unused, its own rules apply.")
             }
             Section {
                 Toggle("Suggest other tools", isOn: $model.tipSettings.suggestsAlternatives)

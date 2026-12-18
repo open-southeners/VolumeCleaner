@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import VolumeCleanerCore
 
-@Suite struct TipRuleTests {
+@Suite(.englishText) struct TipRuleTests {
     private typealias T = TipTree
 
     // MARK: - Bun

@@ -41,8 +41,9 @@ public enum DiskUsage {
 
     /// Walks `path` and reports its total size and the part not used since
     /// `cutoff` (Unix seconds). With `delete`, removes that part too. The
-    /// location itself is never removed, and neither are the entries directly
-    /// inside it named in `kept`: they count towards the total only.
+    /// location itself is never removed, and neither are the entries named in
+    /// `kept` at the level `unit` judges (directly inside the location for
+    /// `.files`): they count towards the total only.
     ///
     /// "Used" is the latest of a file's access, modification and status-change
     /// times. Access times are only updated lazily by modern file systems, so
@@ -84,10 +85,9 @@ public enum DiskUsage {
             return seenLinks.insert(FileIdentity(device: stat.device, inode: stat.inode)).inserted ? stat.allocated : 0
         }
 
-        // Kept entries are measured before anything else, so a file they share
-        // through a hard link with the rest is not counted as freeable.
-        for name in kept {
-            guard let keptWalker = FileTreeWalker(root: PathUtilities.join(root, name)) else { continue }
+        /// Adds everything at or below `path` to the total.
+        func measureKept(_ path: String) {
+            guard let keptWalker = FileTreeWalker(root: path) else { return }
             while let entry = keptWalker.next() {
                 guard let stat = entry.stat else { continue }
                 switch entry.visit {
@@ -98,10 +98,21 @@ public enum DiskUsage {
             }
         }
 
+        let keptLevel = if case .items(let depth) = unit { max(1, depth) } else { 1 }
+        // Kept entries directly inside are measured before anything else, so a
+        // file they share through a hard link with the rest is not counted as
+        // freeable. Deeper ones are measured as the walk reaches them.
+        if keptLevel == 1 {
+            for name in kept {
+                measureKept(PathUtilities.join(root, name))
+            }
+        }
+
         while let entry = walker.next() {
             let level = entry.level
-            if level == 1, !kept.isEmpty, kept.contains(entry.name) {
-                // Already measured; never judged or removed.
+            if level == keptLevel, !kept.isEmpty, kept.contains(entry.name) {
+                // Never judged or removed.
+                if keptLevel > 1 { measureKept(entry.path) }
                 if case .enterDirectory = entry.visit { walker.skipContents(of: entry) }
                 continue
             }

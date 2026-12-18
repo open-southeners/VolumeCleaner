@@ -50,7 +50,13 @@ struct ScanView: View {
                 if session.isScanning {
                     Button("Stop", systemImage: "stop.fill", action: session.cancelScan)
                 } else {
-                    Button(session.root == nil ? "Scan" : "Rescan", systemImage: "arrow.clockwise", action: session.startScan)
+                    Button(action: session.startScan) {
+                        if session.root == nil {
+                            Label("Scan", systemImage: "arrow.clockwise")
+                        } else {
+                            Label("Rescan", systemImage: "arrow.clockwise")
+                        }
+                    }
                 }
             }
         }

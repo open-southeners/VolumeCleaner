@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import VolumeCleanerCore
 
-@Suite struct ProjectDetectionTests {
+@Suite(.englishText) struct ProjectDetectionTests {
     private let everything = ScanOptions(minimumListedFileSize: 0, minimumDetailedDirectorySize: 0)
 
     /// The same tree scanned through the serial walk and the parallel listing.

@@ -53,20 +53,37 @@ public enum ProjectDependencies {
         let dormantPaths = dormant.flatMap(\.folders).map(\.path)
         let days = context.unusedDays
 
-        let conservativeEffect = dormant.isEmpty
-            ? "No project has gone \(days) days without changes, so nothing would be removed."
-            : "Empties the dependency and build folders of \(count(dormant.count)) whose files have not changed in "
-                + "the last \(days) days. Their package managers and build tools recreate them on the next install or build."
+        // One project has a sentence of its own: with two numbers in it, the
+        // sentence can't vary by the project count alone.
+        let conservativeEffect = if dormant.isEmpty {
+            localized("No project has gone \(days) days without changes, so nothing would be removed.")
+        } else if dormant.count == 1 {
+            localized("""
+                Empties the dependency and build folders of one project whose files have not changed in the last \
+                \(days) days. Its package manager and build tools recreate them on the next install or build.
+                """)
+        } else {
+            localized("""
+                Empties the dependency and build folders of \(dormant.count) projects whose files have not changed \
+                in the last \(days) days. Their package managers and build tools recreate them on the next install \
+                or build.
+                """)
+        }
         return CleanupTarget(
-            id: id, name: "Project dependencies", category: .projects,
-            summary: "Dependency and build folders of your projects, such as node_modules, vendor or target. The "
-                + "project's package manager or build tool recreates them on the next install or build. Folders git "
-                + "tracks are left alone.",
+            id: id, name: localized("Project dependencies"), category: .projects,
+            summary: localized("""
+                Dependency and build folders of your projects, such as node_modules, vendor or target. The \
+                project's package manager or build tool recreates them on the next install or build. Folders git \
+                tracks are left alone.
+                """),
             paths: all,
             full: CleanupPlan(
                 all.map { .files(.removeRebuildable($0)) },
-                effect: "Empties the dependency and build folders of all \(count(candidates.count)), including the ones "
-                    + "you are working on. Their package managers and build tools recreate them on the next install or build."
+                effect: localized("""
+                    Empties the dependency and build folders of all \(candidates.count) projects, including the \
+                    ones you are working on. Their package managers and build tools recreate them on the next \
+                    install or build.
+                    """)
             ),
             conservative: CleanupPlan(
                 dormantPaths.map { .files(.removeRebuildable($0)) },
@@ -78,8 +95,4 @@ public enum ProjectDependencies {
     }
 
     private static let nothingToFree: @Sendable (CleanupContext) async -> Int64? = { _ in 0 }
-
-    private static func count(_ projects: Int) -> String {
-        projects == 1 ? "1 project" : "\(projects) projects"
-    }
 }

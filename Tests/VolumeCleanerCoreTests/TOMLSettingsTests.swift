@@ -1,7 +1,7 @@
 import Testing
 @testable import VolumeCleanerCore
 
-@Suite struct TOMLSettingsTests {
+@Suite(.englishText) struct TOMLSettingsTests {
     @Test func readsTablesKeysAndValues() {
         let settings = TOMLSettings("""
         # global settings

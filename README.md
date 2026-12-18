@@ -14,14 +14,15 @@
 
 <table align="center">
   <tr>
-    <td><img src="docs/images/caches.png" width="380" alt="Caches &amp; Tools: conservative and full totals, project dependencies, and each package manager's cache with what each cleanup would free"></td>
+    <td><img src="docs/images/caches.png" width="380" alt="Caches &amp; Tools: unused and full totals, project dependencies, and each package manager's cache with what each cleanup would free"></td>
     <td><img src="docs/images/tips.png" width="380" alt="Tips: removing dependencies from projects untouched for months, and installing Python environments from one cache with uv, each listing the folders it found"></td>
   </tr>
 </table>
 
 A size tree for any volume or folder, in the spirit of TreeSize, plus a catalog of the caches and build folders that
 developer tools recreate on their own, with a safe way to clean each. The app needs macOS 14 or later and runs
-on Apple silicon and Intel. The same engine powers `vclean`, a command-line tool that also runs on Linux.
+on Apple silicon and Intel, in English, Spanish, Catalan, French, German, Italian and Brazilian Portuguese (Settings
+has a language picker). The same engine powers `vclean`, a command-line tool in English that also runs on Linux.
 
 ## Features
 
@@ -34,7 +35,7 @@ on Apple silicon and Intel. The same engine powers `vclean`, a command-line tool
 ### Caches & Tools
 - Known locations (npm, Yarn, pnpm, Bun, Composer, Homebrew, CocoaPods, pip, SwiftPM, Go, Cargo, Gradle, Maven,
   Docker, Apple's `container`, Xcode, simulators, Playwright and more) with their size on disk
-- **Conservative** cleanup removes only what has not been used for a while (30 days by default); **Full**
+- **Unused** cleanup removes only what has not been used for a while (30 days by default); **Full**
   removes everything that can be downloaded or rebuilt. Both show what they would free before you run them,
   and the numbers update when a cleanup finishes
 - Where a tool has its own command (`npm cache clean`, `brew cleanup`, `docker system prune`…) that command is
@@ -42,7 +43,7 @@ on Apple silicon and Intel. The same engine powers `vclean`, a command-line tool
 
 ### Project dependencies
 - The `node_modules`, `vendor`, `target`, `Pods`, `.build`, `.venv`… folders of the projects your scans found,
-  emptied for projects you have not changed in a while (conservative) or for all of them (full)
+  emptied for projects you have not changed in a while (unused) or for all of them (full)
 - Folders git tracks are left alone, and each folder is checked again right before it is emptied
 
 ### Tips
@@ -131,12 +132,12 @@ regenerates `App/Resources/ThirdPartyNotices.txt`.
 vclean volumes                         mounted volumes with used and free space
 vclean scan <path> [--depth N --top N] heaviest folders and files under a path
 vclean projects <path> [--top N]       projects found under a path, biggest rebuildable folders first
-vclean projects <path> --clean [--mode conservative|full] [--days N] [--dry-run] [--yes]
+vclean projects <path> --clean [--mode unused|full] [--days N] [--dry-run] [--yes]
                                        empty the projects' dependency and build folders
 vclean tips <path> [--days N] [--no-alternatives]
                                        settings and tools that would change how much space they take
-vclean targets [--days N] [--all]      known caches: size, conservative and full estimates
-vclean clean <id>… [--mode conservative|full] [--days N] [--dry-run] [--yes]
+vclean targets [--days N] [--all]      known caches: size, unused and full estimates
+vclean clean <id>… [--mode unused|full] [--days N] [--dry-run] [--yes]
 ```
 
 ## Good to know

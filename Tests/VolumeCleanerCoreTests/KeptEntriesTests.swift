@@ -4,7 +4,7 @@ import Testing
 
 /// Bun's global store: projects' node_modules link into `cache/links`, so no
 /// cleanup of the cache may remove it or count it as freeable.
-@Suite struct KeptEntriesTests {
+@Suite(.englishText) struct KeptEntriesTests {
     private let bun = CleanupCatalog.target(withID: "bun")!
 
     private func populate(_ fixture: Fixture) throws {
@@ -82,5 +82,29 @@ import Testing
         let engine = CleanupEngine(context: fixture.laterContext())
         #expect(engine.describe(bun.full) == ["Delete everything in ~/.bun/install/cache, except links"])
         #expect(engine.describe(try #require(bun.conservative)).allSatisfy { $0.hasSuffix(", except links") })
+    }
+
+    /// Claude Code keeps each project's memory next to its conversations.
+    @Test func claudeCodeCleanupsKeepEveryProjectsMemory() async throws {
+        let claude = try #require(CleanupCatalog.target(withID: "claude-code"))
+        for mode in [CleanupMode.full, .conservative] {
+            let fixture = try Fixture()
+            try fixture.file(".claude/projects/-app/old-session.jsonl", bytes: 100 * 1024)
+            try fixture.file(".claude/projects/-app/old-session/tool-results/out.txt", bytes: 50 * 1024)
+            try fixture.file(".claude/projects/-app/new-session.jsonl", bytes: 20 * 1024, usedRecently: true)
+            try fixture.file(".claude/projects/-app/memory/MEMORY.md", bytes: 8 * 1024)
+            let engine = CleanupEngine(context: fixture.laterContext())
+            let estimate = try #require(await engine.status(of: claude).estimate(for: mode).bytes)
+            #expect(estimate >= 150 * 1024, "\(mode)")
+
+            let report = await engine.clean(claude, mode: mode)
+
+            #expect(report.succeeded, "\(mode)")
+            #expect(report.freedBytes == estimate, "\(mode)")
+            #expect(!fixture.exists(".claude/projects/-app/old-session.jsonl"), "\(mode)")
+            #expect(!fixture.exists(".claude/projects/-app/old-session"), "\(mode)")
+            #expect(fixture.exists(".claude/projects/-app/new-session.jsonl") == (mode == .conservative), "\(mode)")
+            #expect(fixture.exists(".claude/projects/-app/memory/MEMORY.md"), "\(mode)")
+        }
     }
 }

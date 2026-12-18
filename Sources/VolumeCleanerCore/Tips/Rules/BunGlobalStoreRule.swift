@@ -26,27 +26,39 @@ public struct BunGlobalStoreRule: TipRule {
         if settings?.bool("globalStore", in: "install") == true { return nil }
 
         var caveats = [
-            "The store is used only with the isolated linker, which the snippet also sets. A project's own "
-                + "bunfig.toml overrides these keys.",
-            "A project picks the setting up the next time you run `bun install` in it; switching it to the "
-                + "isolated linker reinstalls its node_modules from scratch.",
-            "Patched and trusted packages, their dependencies, and `workspace:`, `file:` and `link:` dependencies "
-                + "stay inside each project.",
-            "Code that imports a package it never declared can stop resolving: declare it, or set "
-                + "`globalStore = false`.",
-            "`bun pm cache rm` deletes the shared store, and every project using it stops working until you run "
-                + "`bun install` in it again.",
+            localized("""
+                The store is used only with the isolated linker, which the snippet also sets. A project's own \
+                bunfig.toml overrides these keys.
+                """),
+            localized("""
+                A project picks the setting up the next time you run `bun install` in it; switching it to the \
+                isolated linker reinstalls its node_modules from scratch.
+                """),
+            localized("""
+                Patched and trusted packages, their dependencies, and `workspace:`, `file:` and `link:` dependencies \
+                stay inside each project.
+                """),
+            localized("""
+                Code that imports a package it never declared can stop resolving: declare it, or set \
+                `globalStore = false`.
+                """),
+            localized("""
+                `bun pm cache rm` deletes the shared store, and every project using it stops working until you run \
+                `bun install` in it again.
+                """),
         ]
         if settings?.hasTable("install") == true {
-            caveats.insert("Your \(file) already has an `[install]` section: add the two keys to it.", at: 0)
+            caveats.insert(localized("Your \(file) already has an `[install]` section: add the two keys to it."), at: 0)
         }
 
         return Tip(
             id: id, kind: kind, ecosystem: .node,
-            title: "Share one package store between Bun projects",
-            detail: "\(evidence.count) Bun projects each keep their own copy of their packages in node_modules. "
-                + "With the global store, Bun keeps one copy of each package in its cache and fills node_modules "
-                + "with links to it.",
+            title: localized("Share one package store between Bun projects"),
+            detail: localized("""
+                \(evidence.count) Bun projects each keep their own copy of their packages in node_modules. \
+                With the global store, Bun keeps one copy of each package in its cache and fills node_modules \
+                with links to it.
+                """),
             involvedSize: total, evidence: evidence,
             snippet: .config(file: file, text: "[install]\nlinker = \"isolated\"\nglobalStore = true"),
             caveats: caveats,

@@ -17,7 +17,13 @@ struct TreeNameCell: View {
                     .controlSize(.small)
                     .frame(width: 14)
             } else {
-                Button(row.isExpanded ? "Collapse" : "Expand", systemImage: "chevron.right", action: toggle)
+                Button(action: toggle) {
+                    if row.isExpanded {
+                        Label("Collapse", systemImage: "chevron.right")
+                    } else {
+                        Label("Expand", systemImage: "chevron.right")
+                    }
+                }
                     .labelStyle(.iconOnly)
                     .buttonStyle(.plain)
                     .font(.caption.bold())
@@ -41,11 +47,11 @@ struct TreeNameCell: View {
                 ProjectDots(managers: row.managers)
             }
             if let marker = row.marker {
-                TreeTag(text: marker.name, color: marker.ecosystem?.color, help: "Known cleanup location: \(marker.summary)")
+                TreeTag(text: marker.name, color: marker.ecosystem?.color, help: String(localized: "Known cleanup location: \(marker.summary)"))
             } else if let ecosystem = row.node?.rebuildable {
                 TreeTag(
                     text: ecosystem.name, color: ecosystem.color,
-                    help: "Dependencies or build output. The project's package manager or build tool can recreate it."
+                    help: String(localized: "Dependencies or build output. The project's package manager or build tool can recreate it.")
                 )
             }
             if let tips = session.tipsByPath[row.path], row.node != nil {
