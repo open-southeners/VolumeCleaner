@@ -18,18 +18,24 @@ public struct PythonVenvsRule: TipRule {
 
         return Tip(
             id: id, kind: kind, ecosystem: .python,
-            title: "Install Python environments from one cache with uv",
-            detail: "\(evidence.count) virtual environments in projects that do not use uv each hold a full copy "
-                + "of their packages. uv installs packages from one global cache and, on macOS and Linux, clones "
-                + "the files (copy-on-write), so environments share their data with the cache.",
+            title: localized("Install Python environments from one cache with uv"),
+            detail: localized("""
+                \(evidence.count) virtual environments in projects that do not use uv each hold a full copy \
+                of their packages. uv installs packages from one global cache and, on macOS and Linux, clones \
+                the files (copy-on-write), so environments share their data with the cache.
+                """),
             involvedSize: total, evidence: evidence,
             snippet: .command("uv venv && uv pip install -r requirements.txt"),
             caveats: [
-                "Cloning needs the environment on the same volume as uv's cache; otherwise uv falls back to "
-                    + "copying.",
-                "Disk usage tools, this one included, count each cloned file at full size even though clones "
-                    + "share space on disk.",
-                "For a project with a pyproject.toml, use `uv pip install -r pyproject.toml` instead.",
+                localized("""
+                    Cloning needs the environment on the same volume as uv's cache; otherwise uv falls back to \
+                    copying.
+                    """),
+                localized("""
+                    Disk usage tools, this one included, count each cloned file at full size even though clones \
+                    share space on disk.
+                    """),
+                localized("For a project with a pyproject.toml, use `uv pip install -r pyproject.toml` instead."),
             ],
             learnMore: "https://docs.astral.sh/uv/concepts/cache/"
         )

@@ -28,14 +28,16 @@ public struct XcodeArchivesRule: TipRule {
 
         return Tip(
             id: id, kind: kind, ecosystem: .apple,
-            title: "Review old Xcode archives",
-            detail: "Xcode keeps every archive you create. Archives cannot be rebuilt exactly, and Apple advises "
-                + "keeping the one of each build you distribute to read its crash reports. Review them in Xcode's "
-                + "Organizer (Window > Organizer) and delete the ones you no longer need.",
+            title: localized("Review old Xcode archives"),
+            detail: localized("""
+                Xcode keeps every archive you create. Archives cannot be rebuilt exactly, and Apple advises \
+                keeping the one of each build you distribute to read its crash reports. Review them in Xcode's \
+                Organizer (Window > Organizer) and delete the ones you no longer need.
+                """),
             involvedSize: archives.size, evidence: evidence,
             caveats: [
-                "An archive holds the debug symbols needed to make sense of crash reports from that build.",
-                "Archives of test builds you never distributed are usually safe to delete.",
+                localized("An archive holds the debug symbols needed to make sense of crash reports from that build."),
+                localized("Archives of test builds you never distributed are usually safe to delete."),
             ],
             learnMore: "https://developer.apple.com/documentation/xcode/building-your-app-to-include-debugging-information"
         )

@@ -9,8 +9,8 @@ public enum CleanupMode: String, Sendable, CaseIterable, Codable {
     /// "Unused" because that is what it checks.
     public var title: String {
         switch self {
-        case .conservative: "Unused"
-        case .full: "Full"
+        case .conservative: localized("Unused")
+        case .full: localized("Full")
         }
     }
 }
@@ -24,6 +24,20 @@ public enum CleanupCategory: String, Sendable, CaseIterable {
     case xcode = "Xcode & simulators"
     case browsers = "Browser test runtimes"
     case system = "System"
+
+    /// The category's name as users see it. The raw value stays as it is
+    /// because it identifies the category.
+    public var title: String {
+        switch self {
+        case .projects: localized("Projects")
+        case .packageManagers: localized("Package managers")
+        case .buildTools: localized("Languages & build tools")
+        case .containers: localized("Containers")
+        case .xcode: localized("Xcode & simulators")
+        case .browsers: localized("Browser test runtimes")
+        case .system: localized("System")
+        }
+    }
 }
 
 /// A command of the tool that owns a cache, e.g. `npm cache clean --force`.

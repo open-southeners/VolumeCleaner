@@ -13,7 +13,7 @@ public enum DeletionError: Error, Equatable, CustomStringConvertible {
 
     public var description: String {
         switch self {
-        case .protectedPath(let path): "Refusing to delete protected location \(path)"
+        case .protectedPath(let path): localized("Refusing to delete protected location \(path)")
         }
     }
 }
@@ -50,16 +50,16 @@ public enum FileRemover {
         }
         switch EntryStat.of(path)?.kind {
         case nil:
-            return "Not found"
+            return localized("Not found")
         case .symlink:
-            return "It is a symbolic link now, not a folder"
+            return localized("It is a symbolic link now, not a folder")
         case .directory:
             break
         default:
-            return "It is not a folder"
+            return localized("It is not a folder")
         }
         guard ProjectRules.rebuildableEcosystem(at: path) != nil else {
-            return "The project files next to it that make it rebuildable are gone"
+            return localized("The project files next to it that make it rebuildable are gone")
         }
         return nil
     }

@@ -10,9 +10,9 @@ public enum Ecosystem: String, Sendable, CaseIterable, Codable {
         case .rust: "Rust"
         case .go: "Go"
         case .python: "Python"
-        case .jvm: "Java & Kotlin"
-        case .apple: "Apple platforms"
-        case .containers: "Containers"
+        case .jvm: localized("Java & Kotlin")
+        case .apple: localized("Apple platforms")
+        case .containers: localized("Containers")
         }
     }
 }

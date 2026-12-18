@@ -3,6 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "VolumeCleaner",
+    defaultLocalization: "en",
     platforms: [.macOS(.v14)],
     products: [
         .library(name: "VolumeCleanerCore", targets: ["VolumeCleanerCore"]),
@@ -16,7 +17,9 @@ let package = Package(
         // No AppKit/SwiftUI here so it can back a CLI on Linux and Windows later.
         .target(
             name: "VolumeCleanerCore",
-            dependencies: [.target(name: "CFTS", condition: .when(platforms: [.linux]))]
+            dependencies: [.target(name: "CFTS", condition: .when(platforms: [.linux]))],
+            // Translations of the text the app shows (catalog descriptions, tips…).
+            resources: [.process("Resources")]
         ),
         // Exposes fts(3), which Swift's Glibc module leaves out.
         .target(name: "CFTS"),

@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import VolumeCleanerCore
 
-@Suite struct DiskScannerTests {
+@Suite(.englishText) struct DiskScannerTests {
     private let everything = ScanOptions(minimumListedFileSize: 0, minimumDetailedDirectorySize: 0)
 
     @Test func sumsSizesAndPutsTheHeaviestFirst() async throws {
