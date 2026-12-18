@@ -31,7 +31,7 @@ struct ProjectCleanupList: View {
                         .monospacedDigit()
                         .bold()
                 } label: {
-                    Text("\(candidates.count.formatted()) projects, as last scanned")
+                    Text("\(candidates.count) projects, as last scanned")
                 }
             }
         }

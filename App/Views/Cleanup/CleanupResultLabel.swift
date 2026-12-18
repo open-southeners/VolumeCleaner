@@ -9,7 +9,11 @@ struct CleanupResultLabel: View {
     var body: some View {
         HStack(spacing: 8) {
             Label {
-                Text("Freed \(report.freedBytes.formatted(.byteCount(style: .file)))\(report.succeeded ? "" : ", with problems")")
+                if report.succeeded {
+                    Text("Freed \(report.freedBytes, format: .byteCount(style: .file))")
+                } else {
+                    Text("Freed \(report.freedBytes, format: .byteCount(style: .file)), with problems")
+                }
             } icon: {
                 Image(systemName: report.succeeded ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
                     .foregroundStyle(report.succeeded ? .green : .orange)

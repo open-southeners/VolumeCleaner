@@ -10,7 +10,7 @@ struct TipCaveats: View {
                 // Caveats have no identity of their own and never change order.
                 ForEach(caveats.indices, id: \.self) { index in
                     HStack(alignment: .firstTextBaseline, spacing: 6) {
-                        Text("•")
+                        Text(verbatim: "•")
                             .accessibilityHidden(true)
                         Text(AttributedString(inlineMarkdown: caveats[index]))
                             .fixedSize(horizontal: false, vertical: true)

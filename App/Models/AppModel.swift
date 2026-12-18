@@ -63,7 +63,7 @@ final class AppModel {
 
         folders = UserDefaults.standard.stringArray(forKey: Self.foldersKey) ?? []
         for folder in folders {
-            sessions[folder] = makeSession(path: folder, title: (folder as NSString).lastPathComponent, options: ScanOptions())
+            sessions[folder] = makeSession(path: folder, title: (folder as NSString).lastPathComponent, isVolume: false, options: ScanOptions())
         }
         reloadVolumes()
         selection = volumes.first.map { .location($0.path) }
@@ -77,7 +77,7 @@ final class AppModel {
     func reloadVolumes() {
         volumes = Volume.mounted()
         for volume in volumes where sessions[volume.path] == nil {
-            sessions[volume.path] = makeSession(path: volume.path, title: volume.name, options: .forVolume(at: volume.path))
+            sessions[volume.path] = makeSession(path: volume.path, title: volume.name, isVolume: true, options: .forVolume(at: volume.path))
         }
         let known = Set(volumes.map(\.path)).union(folders)
         let removed = sessions.keys.filter { !known.contains($0) }
@@ -121,7 +121,7 @@ final class AppModel {
         if sessions[path] == nil {
             folders.append(path)
             UserDefaults.standard.set(folders, forKey: Self.foldersKey)
-            sessions[path] = makeSession(path: path, title: url.lastPathComponent, options: ScanOptions())
+            sessions[path] = makeSession(path: path, title: url.lastPathComponent, isVolume: false, options: ScanOptions())
         }
         selection = .location(path)
         sessions[path]?.startScan()
@@ -200,9 +200,9 @@ final class AppModel {
         selection = .location(session.rootPath)
     }
 
-    private func makeSession(path: String, title: String, options: ScanOptions) -> ScanSession {
+    private func makeSession(path: String, title: String, isVolume: Bool, options: ScanOptions) -> ScanSession {
         let session = ScanSession(
-            rootPath: path, title: title, options: options, markers: markers, kept: kept, tipSettings: tipSettings
+            rootPath: path, title: title, isVolume: isVolume, options: options, markers: markers, kept: kept, tipSettings: tipSettings
         )
         session.onAnalysis = { [weak self] in
             self?.updateProjectCleanup()

@@ -7,6 +7,6 @@ struct TipsSidebarRow: View {
         let count = model.tipCount
         Label("Tips", systemImage: "lightbulb")
             .badge(count)
-            .accessibilityValue(count == 1 ? "1 tip" : "\(count) tips")
+            .accessibilityValue(Text("\(count) tips"))
     }
 }

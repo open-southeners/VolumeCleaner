@@ -38,7 +38,7 @@ struct CleanupModeButton: View {
         .buttonStyle(.bordered)
         .tint(mode == .full ? .orange : nil)
         .disabled(!isEnabled)
-        .help(target.plan(for: mode)?.effect ?? "Only a full clean is safe for this location.")
+        .help(target.plan(for: mode)?.effect ?? String(localized: "Only a full clean is safe for this location."))
         .accessibilityInputLabels([Text(verbatim: "\(mode.title) \(target.name)")])
     }
 

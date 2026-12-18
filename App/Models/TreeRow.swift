@@ -61,10 +61,10 @@ struct TreeRow: Identifiable {
     /// Why the size may be incomplete, if it is.
     var note: String? {
         guard let flags = node?.flags else { return nil }
-        if flags.contains(.mountPoint) { return "other volume" }
-        if flags.contains(.excluded) { return "counted elsewhere" }
-        if flags.contains(.dataless) { return "in iCloud" }
-        if flags.contains(.unreadable) { return "no access" }
+        if flags.contains(.mountPoint) { return String(localized: "other volume") }
+        if flags.contains(.excluded) { return String(localized: "counted elsewhere") }
+        if flags.contains(.dataless) { return String(localized: "in iCloud") }
+        if flags.contains(.unreadable) { return String(localized: "no access") }
         return nil
     }
 

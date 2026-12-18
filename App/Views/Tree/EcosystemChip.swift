@@ -28,7 +28,7 @@ struct EcosystemChip: View {
             .contentShape(.capsule)
         }
         .buttonStyle(.plain)
-        .help(isActive ? "Show all folders" : "Show only where \(ecosystem.name) takes space")
+        .help(isActive ? Text("Show all folders") : Text("Show only where \(ecosystem.name) takes space"))
         .accessibilityAddTraits(isActive ? .isSelected : [])
     }
 
