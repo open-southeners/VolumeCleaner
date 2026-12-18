@@ -4,6 +4,15 @@ public enum CleanupMode: String, Sendable, CaseIterable, Codable {
     case conservative
     /// Everything that can be regenerated or downloaded again.
     case full
+
+    /// The mode's name as users see it. The conservative mode is shown as
+    /// "Unused" because that is what it checks.
+    public var title: String {
+        switch self {
+        case .conservative: "Unused"
+        case .full: "Full"
+        }
+    }
 }
 
 public enum CleanupCategory: String, Sendable, CaseIterable {

@@ -8,10 +8,6 @@ struct CleanupModeButton: View {
     let estimate: CleanupEstimate
     @Binding var request: CleanupRequest?
 
-    private var title: String {
-        mode == .full ? "Full" : "Conservative"
-    }
-
     private var isEnabled: Bool {
         switch estimate {
         case .unavailable: false
@@ -23,7 +19,7 @@ struct CleanupModeButton: View {
     var body: some View {
         Button(action: ask) {
             VStack(spacing: 1) {
-                Text(title)
+                Text(mode.title)
                     .font(.callout)
                 switch estimate {
                 case .unavailable:
@@ -43,7 +39,7 @@ struct CleanupModeButton: View {
         .tint(mode == .full ? .orange : nil)
         .disabled(!isEnabled)
         .help(target.plan(for: mode)?.effect ?? "Only a full clean is safe for this location.")
-        .accessibilityInputLabels(["\(title) clean \(target.name)"])
+        .accessibilityInputLabels([Text(verbatim: "\(mode.title) \(target.name)")])
     }
 
     private func ask() {

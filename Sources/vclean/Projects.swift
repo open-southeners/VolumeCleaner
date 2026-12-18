@@ -7,7 +7,7 @@ struct Projects: AsyncParsableCommand {
         abstract: "List projects under a path with their package managers and rebuildable folders, or empty those folders.",
         discussion: """
         With --clean, empties the dependency and build folders (node_modules, vendor, target…) of the projects \
-        found, leaving folders git tracks alone. Conservative only takes projects whose files have not changed \
+        found, leaving folders git tracks alone. Unused only takes projects whose files have not changed \
         for --days; full takes every project.
         """
     )
@@ -21,8 +21,10 @@ struct Projects: AsyncParsableCommand {
     @Flag(help: "Empty the dependency and build folders of the projects found.")
     var clean = false
 
-    @Option(help: "With --clean: conservative (projects unchanged for --days) or full.")
-    var mode: CleanupMode = .conservative
+    @Option(name: .customLong("mode"), help: "With --clean: unused (projects unchanged for --days) or full.")
+    var modeOption: ModeOption = .unused
+
+    private var mode: CleanupMode { modeOption.mode }
 
     @Option(help: "With --clean: days without changes before a project counts as unused.")
     var days = 30
@@ -85,7 +87,7 @@ struct Projects: AsyncParsableCommand {
         }
 
         let selected = mode == .full ? candidates : candidates.filter { $0.isDormant(in: context) }
-        print("\(target.name) (\(mode.rawValue)): \(plan.effect)")
+        print("\(target.name) (\(modeOption.rawValue)): \(plan.effect)")
         if selected.isEmpty { return }
         print("SIZE".leftPadded(to: 12), " CHANGED   ", "FOLDERS".padded(to: 24), "PROJECT")
         for candidate in selected.prefix(top) {

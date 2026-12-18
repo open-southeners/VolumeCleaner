@@ -10,9 +10,9 @@ struct SettingsView: View {
             Section {
                 Stepper("Unused for \(cleanup.unusedDays) days", value: $cleanup.unusedDays, in: 7...365)
             } header: {
-                Text("Conservative cleanup")
+                Text("Unused cleanup")
             } footer: {
-                Text("A conservative clean only removes what has not been read or changed for this long. Where a tool decides for itself what is unused, its own rules apply.")
+                Text("The Unused cleanup only takes what has not been read or changed for this long. Where a tool decides for itself what is unused, its own rules apply.")
             }
             Section {
                 Toggle("Suggest other tools", isOn: $model.tipSettings.suggestsAlternatives)
