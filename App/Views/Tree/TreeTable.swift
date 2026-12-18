@@ -68,7 +68,7 @@ struct TreeTable: View {
             return .handled
         }
         .confirmationDialog(
-            "Move \(trashCandidates.count == 1 ? "this item" : "\(trashCandidates.count) items") to the Trash?",
+            Text("Move \(trashCandidates.count) items to the Trash?"),
             isPresented: $isConfirmingTrash
         ) {
             Button("Move to Trash", role: .destructive, action: moveToTrash)

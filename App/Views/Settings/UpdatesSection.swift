@@ -13,7 +13,11 @@ struct UpdatesSection: View {
                     CheckForUpdatesButton(updater: updater)
                 } label: {
                     Text("Last checked")
-                    Text(updater.lastUpdateCheckDate?.formatted(date: .abbreviated, time: .shortened) ?? "Never")
+                    if let date = updater.lastUpdateCheckDate {
+                        Text(date, format: .dateTime.year().month(.abbreviated).day().hour().minute())
+                    } else {
+                        Text("Never")
+                    }
                 }
             } header: {
                 Text("Updates")

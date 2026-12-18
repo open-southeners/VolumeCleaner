@@ -9,7 +9,8 @@ struct TipHeader: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 10) {
             Image(systemName: tip.ecosystem?.symbolName ?? "lightbulb")
-                .font(.title3)
+                .font(.headline)
+                .imageScale(.large)
                 .foregroundStyle(tip.ecosystem?.color ?? Color.accentColor)
                 .frame(minWidth: 24)
                 .accessibilityHidden(true)

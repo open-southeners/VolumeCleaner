@@ -14,12 +14,16 @@ final class ScanSession {
 
     let rootPath: String
     let title: String
+    let isVolume: Bool
 
     private(set) var phase = Phase.idle
     private(set) var root: FileNode?
     /// The expanded part of the tree, top to bottom.
     private(set) var rows: [TreeRow] = []
     private(set) var progress = ScanProgress()
+    /// For a volume, its used space when the scan started, as the sidebar
+    /// shows it; scan progress is measured against it. `nil` for folders.
+    private(set) var expectedBytes: Int64?
     private(set) var duration: Duration?
     var selection = Set<TreeRow.ID>()
     /// Set when moving something to the Trash failed; shown as an alert.
@@ -74,11 +78,12 @@ final class ScanSession {
     private var scanID = 0
 
     init(
-        rootPath: String, title: String, options: ScanOptions, markers: [String: CleanupTarget],
+        rootPath: String, title: String, isVolume: Bool, options: ScanOptions, markers: [String: CleanupTarget],
         kept: [String: CleanupTarget], tipSettings: TipSettings
     ) {
         self.rootPath = rootPath
         self.title = title
+        self.isVolume = isVolume
         self.options = options
         self.markers = markers
         self.kept = kept
@@ -103,6 +108,7 @@ final class ScanSession {
         let id = scanID
         let progress = ScanProgress()
         self.progress = progress
+        expectedBytes = isVolume ? Volume.mounted().first { $0.path == rootPath }?.usedCapacity : nil
         phase = .scanning
 
         let scanner = DiskScanner(options: options)
@@ -133,7 +139,7 @@ final class ScanSession {
             case .failure(is CancellationError):
                 phase = root == nil ? .idle : .finished
             case .failure:
-                phase = .failed("\(rootPath) could not be read.")
+                phase = .failed(String(localized: "\(rootPath) could not be read."))
             }
         }
     }
@@ -495,7 +501,7 @@ final class ScanSession {
             if node.unlistedFileCount > 0, !childFiltered {
                 result.append(syntheticRow(
                     .unlistedFiles, suffix: "#small-files",
-                    name: "\(node.unlistedFileCount.formatted()) smaller files",
+                    name: String(localized: "\(node.unlistedFileCount) smaller files"),
                     path: path, depth: depth + 1, size: node.unlistedFileSize,
                     fileCount: node.unlistedFileCount, parentSize: node.size
                 ))
@@ -504,7 +510,7 @@ final class ScanSession {
                 let hidden = children.dropFirst(limit)
                 result.append(syntheticRow(
                     .moreItems, suffix: "#more",
-                    name: "Show more (\(hidden.count.formatted()) smaller items)",
+                    name: String(localized: "Show more (\(hidden.count) smaller items)"),
                     path: path, depth: depth + 1, size: hidden.reduce(0) { $0 + $1.size },
                     fileCount: hidden.reduce(0) { $0 + $1.fileCount }, parentSize: node.size
                 ))

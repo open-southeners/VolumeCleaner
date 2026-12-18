@@ -20,7 +20,7 @@ struct ScanStatusBar: View {
                     .controlSize(.small)
                 Text("Rescanning…")
             } else if let root = session.root {
-                Text("\(root.size.formatted(.byteCount(style: .file))) in \(root.fileCount.formatted()) files")
+                Text("\(root.size, format: .byteCount(style: .file)) in \(root.fileCount) files")
                 if let duration = session.duration {
                     Text("Scanned in \(duration.formatted(.units(allowed: [.minutes, .seconds], width: .abbreviated)))")
                 }

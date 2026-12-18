@@ -8,8 +8,7 @@ struct TipsStrip: View {
     private var summary: String {
         let count = session.tips.count
         let involved = session.tips.reduce(Int64(0)) { $0 + $1.involvedSize }
-        let tips = count == 1 ? "1 tip" : "\(count.formatted()) tips"
-        return "\(tips) · \(involved.formatted(.byteCount(style: .file))) involved"
+        return String(localized: "\(count) tips · \(involved.formatted(.byteCount(style: .file))) involved")
     }
 
     var body: some View {

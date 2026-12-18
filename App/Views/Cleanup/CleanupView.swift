@@ -15,7 +15,7 @@ struct CleanupView: View {
             ForEach(CleanupCategory.allCases, id: \.self) { category in
                 let targets = cleanup.targets(in: category)
                 if !targets.isEmpty {
-                    Section(category.rawValue) {
+                    Section(category.title) {
                         ForEach(targets) { target in
                             CleanupTargetRow(target: target, request: $request)
                         }
@@ -25,7 +25,7 @@ struct CleanupView: View {
         }
         .listStyle(.inset)
         .navigationTitle("Caches & Tools")
-        .navigationSubtitle(cleanup.isRefreshing ? "Measuring…" : "")
+        .navigationSubtitle(cleanup.isRefreshing ? Text("Measuring…") : Text(verbatim: ""))
         .toolbar {
             ToolbarItem {
                 Toggle("Show Missing", systemImage: "eye", isOn: $cleanup.showsMissing)

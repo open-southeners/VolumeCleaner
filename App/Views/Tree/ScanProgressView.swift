@@ -8,11 +8,23 @@ struct ScanProgressView: View {
         TimelineView(.periodic(from: .now, by: 0.25)) { timeline in
             let snapshot = session.progress.snapshot
             VStack(spacing: 12) {
-                ProgressView()
-                    .controlSize(.large)
-                Text("\(snapshot.bytes.formatted(.byteCount(style: .file))) in \(snapshot.entries.formatted()) items")
-                    .font(.title3)
-                    .monospacedDigit()
+                if let expected = session.expectedBytes, expected > 0 {
+                    // Clones, hard links and purgeable space make the counted
+                    // bytes differ from the volume's used space, so stop short
+                    // of 100% until the scan really ends.
+                    let fraction = min(Double(snapshot.bytes) / Double(expected), 0.99)
+                    ProgressView(value: fraction)
+                        .frame(maxWidth: 320)
+                    Text(fraction, format: .percent.precision(.fractionLength(0)))
+                        .font(.title3)
+                        .monospacedDigit()
+                } else {
+                    ProgressView()
+                        .controlSize(.large)
+                    Text("\(snapshot.entries) items")
+                        .font(.title3)
+                        .monospacedDigit()
+                }
                 Text(snapshot.currentPath)
                     .font(.callout)
                     .foregroundStyle(.secondary)

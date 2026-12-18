@@ -23,7 +23,13 @@ struct TipEvidenceList: View {
                 TipEvidenceRow(evidence: evidence, session: session)
             }
             if tip.evidence.count > Self.initialCount {
-                Button(showsAll ? "Show fewer" : "Show all \(tip.evidence.count.formatted())", action: toggle)
+                Button(action: toggle) {
+                    if showsAll {
+                        Text("Show fewer")
+                    } else {
+                        Text("Show all \(tip.evidence.count)")
+                    }
+                }
                     .buttonStyle(.link)
                     .font(.callout)
             }
