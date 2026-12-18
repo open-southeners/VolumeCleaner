@@ -21,7 +21,8 @@
 
 A size tree for any volume or folder, in the spirit of TreeSize, plus a catalog of the caches and build folders that
 developer tools recreate on their own, with a safe way to clean each. The app needs macOS 14 or later and runs
-on Apple silicon and Intel. The same engine powers `vclean`, a command-line tool that also runs on Linux.
+on Apple silicon and Intel, in English, Spanish, Catalan, French, German, Italian and Brazilian Portuguese (Settings
+has a language picker). The same engine powers `vclean`, a command-line tool in English that also runs on Linux.
 
 ## Features
 
