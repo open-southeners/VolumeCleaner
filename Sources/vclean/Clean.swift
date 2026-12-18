@@ -1,7 +1,22 @@
 import ArgumentParser
 import VolumeCleanerCore
 
-extension CleanupMode: ExpressibleByArgument {}
+/// `--mode unused|full`. `conservative`, the old name of `unused`, is still
+/// accepted so existing scripts keep working.
+enum ModeOption: String, CaseIterable, ExpressibleByArgument {
+    case unused, full
+
+    init?(argument: String) {
+        self.init(rawValue: argument == "conservative" ? "unused" : argument)
+    }
+
+    var mode: CleanupMode {
+        switch self {
+        case .unused: .conservative
+        case .full: .full
+        }
+    }
+}
 
 struct Clean: AsyncParsableCommand {
     static let configuration = CommandConfiguration(abstract: "Clean one or more known caches.")
@@ -9,8 +24,10 @@ struct Clean: AsyncParsableCommand {
     @Argument(help: "Target IDs, as listed by `vclean targets`.")
     var ids: [String]
 
-    @Option(help: "conservative (long-unused content only) or full.")
-    var mode: CleanupMode = .conservative
+    @Option(name: .customLong("mode"), help: "unused (long-unused content only) or full.")
+    var modeOption: ModeOption = .unused
+
+    private var mode: CleanupMode { modeOption.mode }
 
     @Option(help: "Days without use before something counts as long unused.")
     var days = 30
@@ -32,10 +49,10 @@ struct Clean: AsyncParsableCommand {
 
         for target in targets {
             guard let plan = target.plan(for: mode) else {
-                print("\(target.name): no \(mode.rawValue) cleanup available, skipped.")
+                print("\(target.name): no \(modeOption.rawValue) cleanup available, skipped.")
                 continue
             }
-            print("\(target.name) (\(mode.rawValue)): \(plan.effect)")
+            print("\(target.name) (\(modeOption.rawValue)): \(plan.effect)")
             for line in engine.describe(plan) { print("  • \(line)") }
 
             if !dryRun, !yes {

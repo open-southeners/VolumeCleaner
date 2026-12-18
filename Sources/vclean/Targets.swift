@@ -21,7 +21,7 @@ struct Targets: AsyncParsableCommand {
             return await group.reduce(into: [String: TargetStatus]()) { $0[$1.0] = $1.1 }
         }
 
-        print("ID".padded(to: 22), "TOTAL".leftPadded(to: 11), "CONSERVATIVE".leftPadded(to: 13), "FULL".leftPadded(to: 11), " NAME")
+        print("ID".padded(to: 22), "TOTAL".leftPadded(to: 11), "UNUSED".leftPadded(to: 13), "FULL".leftPadded(to: 11), " NAME")
         var conservativeSum: Int64 = 0
         var fullSum: Int64 = 0
         for category in CleanupCategory.allCases {
@@ -38,7 +38,7 @@ struct Targets: AsyncParsableCommand {
                 )
             }
         }
-        print("\nReclaimable: \(conservativeSum.byteCount) conservative, \(fullSum.byteCount) full (unused = \(days) days; ? = known only after running)")
+        print("\nReclaimable: \(conservativeSum.byteCount) unused, \(fullSum.byteCount) full (unused = \(days) days; ? = known only after running)")
     }
 
     private func text(_ estimate: CleanupEstimate) -> String {
