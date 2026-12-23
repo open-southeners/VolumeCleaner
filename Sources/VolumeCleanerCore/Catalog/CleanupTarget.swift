@@ -24,6 +24,7 @@ public enum CleanupCategory: String, Sendable, CaseIterable {
     case xcode = "Xcode & simulators"
     case browsers = "Browser test runtimes"
     case aiAgents = "AI coding agents"
+    case webBrowsers = "Web browsers"
     case system = "System"
 
     /// The category's name as users see it. The raw value stays as it is
@@ -37,6 +38,7 @@ public enum CleanupCategory: String, Sendable, CaseIterable {
         case .xcode: localized("Xcode & simulators")
         case .browsers: localized("Browser test runtimes")
         case .aiAgents: localized("AI coding agents")
+        case .webBrowsers: localized("Web browsers")
         case .system: localized("System")
         }
     }

@@ -238,6 +238,15 @@ import Testing
         #expect(!fixture.exists("\(profiles)/mcp-chrome-new"))
     }
 
+    /// History, cookies and passwords live outside the caches.
+    @Test func webBrowserEntriesOnlyCoverCacheFolders() {
+        let browsers = CleanupCatalog.all.filter { $0.category == .webBrowsers }
+        #expect(!browsers.isEmpty)
+        for path in browsers.flatMap(\.paths) {
+            #expect(path.contains("/Library/Caches"), "\(path)")
+        }
+    }
+
     @Test func idsAreUniqueAndEveryPathIsUnderHome() {
         let ids = CleanupCatalog.all.map(\.id)
         #expect(Set(ids).count == ids.count)

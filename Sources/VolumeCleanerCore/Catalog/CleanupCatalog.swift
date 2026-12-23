@@ -6,7 +6,8 @@
 /// fallback; nothing here touches data that cannot be downloaded or rebuilt,
 /// with the exceptions spelled out in each entry's `effect`.
 public enum CleanupCatalog {
-    public static let all: [CleanupTarget] = packageManagers + buildTools + containers + xcode + browsers + aiAgents + system
+    public static let all: [CleanupTarget] =
+        packageManagers + buildTools + containers + xcode + browsers + aiAgents + webBrowsers + system
 
     public static func target(withID id: String) -> CleanupTarget? {
         all.first { $0.id == id }
@@ -413,6 +414,43 @@ public enum CleanupCatalog {
                 effect: localized("Removes profiles that have not been used recently, along with any sign-ins made in them. Your own browser is not affected.")
             )
         ),
+    ]
+
+    // MARK: - Web browsers
+
+    /// A browser's cache folders only. Its profiles (history, cookies,
+    /// passwords, sessions) live in Application Support, which no entry touches.
+    private static func webBrowser(
+        id: String, name: String, summary: String? = nil, paths: [String]
+    ) -> CleanupTarget {
+        CleanupTarget(
+            id: id, name: name, category: .webBrowsers, ecosystem: nil,
+            summary: summary ?? localized("Copies of pages, images and scripts that make sites load faster. History, cookies and passwords are kept."),
+            paths: paths,
+            full: CleanupPlan(
+                paths.map { .files(.removeContents($0)) },
+                effect: localized("Removes the whole cache; sites load more slowly on the first visit. Quit \(name) first.")
+            ),
+            conservative: CleanupPlan(
+                paths.map { .files(.removeUnused($0, .files)) },
+                effect: localized("Removes only what has not been used recently.")
+            )
+        )
+    }
+
+    private static let webBrowsers: [CleanupTarget] = [
+        webBrowser(
+            id: "safari", name: "Safari",
+            summary: localized("Copies of pages, images and scripts that make sites load faster. History, cookies and passwords are kept. Needs Full Disk Access to be measured."),
+            paths: ["~/Library/Caches/com.apple.Safari", "~/Library/Containers/com.apple.Safari/Data/Library/Caches"]
+        ),
+        webBrowser(id: "chrome", name: "Google Chrome", paths: ["~/Library/Caches/Google/Chrome"]),
+        webBrowser(id: "edge", name: "Microsoft Edge", paths: ["~/Library/Caches/Microsoft Edge"]),
+        webBrowser(id: "firefox", name: "Firefox", paths: ["~/Library/Caches/Firefox"]),
+        webBrowser(id: "brave", name: "Brave", paths: ["~/Library/Caches/BraveSoftware/Brave-Browser"]),
+        webBrowser(id: "arc", name: "Arc", paths: ["~/Library/Caches/Arc"]),
+        webBrowser(id: "opera", name: "Opera", paths: ["~/Library/Caches/com.operasoftware.Opera"]),
+        webBrowser(id: "vivaldi", name: "Vivaldi", paths: ["~/Library/Caches/Vivaldi"]),
     ]
 
     // MARK: - System

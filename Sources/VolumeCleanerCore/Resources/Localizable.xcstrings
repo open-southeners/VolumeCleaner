@@ -1845,6 +1845,86 @@
         }
       }
     },
+    "Copies of pages, images and scripts that make sites load faster. History, cookies and passwords are kept." : {
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Còpies de pàgines, imatges i scripts perquè els llocs web es carreguin més de pressa. Es conserven l’historial, les galetes i les contrasenyes."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopien von Seiten, Bildern und Skripten, mit denen Websites schneller laden. Verlauf, Cookies und Passwörter bleiben erhalten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copias de páginas, imágenes y scripts para que los sitios web carguen más rápido. Se conservan el historial, las cookies y las contraseñas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copies de pages, d’images et de scripts qui accélèrent le chargement des sites. L’historique, les cookies et les mots de passe sont conservés."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copie di pagine, immagini e script che velocizzano il caricamento dei siti. Cronologia, cookie e password vengono mantenuti."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cópias de páginas, imagens e scripts que fazem os sites carregarem mais rápido. O histórico, os cookies e as senhas são mantidos."
+          }
+        }
+      }
+    },
+    "Copies of pages, images and scripts that make sites load faster. History, cookies and passwords are kept. Needs Full Disk Access to be measured." : {
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Còpies de pàgines, imatges i scripts perquè els llocs web es carreguin més de pressa. Es conserven l’historial, les galetes i les contrasenyes. Per mesurar-les cal l’accés total al disc."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopien von Seiten, Bildern und Skripten, mit denen Websites schneller laden. Verlauf, Cookies und Passwörter bleiben erhalten. Zum Messen ist Festplattenvollzugriff nötig."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copias de páginas, imágenes y scripts para que los sitios web carguen más rápido. Se conservan el historial, las cookies y las contraseñas. Necesita Acceso total al disco para medirse."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copies de pages, d’images et de scripts qui accélèrent le chargement des sites. L’historique, les cookies et les mots de passe sont conservés. Nécessite l’Accès complet au disque pour être mesuré."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copie di pagine, immagini e script che velocizzano il caricamento dei siti. Cronologia, cookie e password vengono mantenuti. Per misurarle è necessario l’Accesso completo al disco."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cópias de páginas, imagens e scripts que fazem os sites carregarem mais rápido. O histórico, os cookies e as senhas são mantidos. Requer Acesso Total ao Disco para ser medido."
+          }
+        }
+      }
+    },
     "Could not capture the command's output." : {
       "localizations" : {
         "ca" : {
@@ -6037,6 +6117,46 @@
         }
       }
     },
+    "Removes the whole cache; sites load more slowly on the first visit. Quit %@ first." : {
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina tota la memòria cau; els llocs web es carreguen més a poc a poc la primera vegada. Surt primer de %@."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entfernt den gesamten Cache; Websites laden beim ersten Besuch langsamer. Beende zuerst %@."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina toda la caché; los sitios web cargan más despacio en la primera visita. Cierra antes %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprime tout le cache ; les sites se chargent plus lentement à la première visite. Quittez d’abord %@."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimuove tutta la cache; alla prima visita i siti si caricano più lentamente. Esci prima da %@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove todo o cache; os sites carregam mais devagar na primeira visita. Feche o %@ antes."
+          }
+        }
+      }
+    },
     "Removes the whole store. Installed projects keep working; packages are downloaded again on the next install." : {
       "localizations" : {
         "ca" : {
@@ -7003,6 +7123,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não usados"
+          }
+        }
+      }
+    },
+    "Web browsers" : {
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Navegadors web"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Webbrowser"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Navegadores web"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Navigateurs web"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Browser web"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Navegadores web"
           }
         }
       }
