@@ -16,6 +16,12 @@ struct CleanupModeButton: View {
         }
     }
 
+    /// Says in words what the unknown size icon stands for.
+    private var help: String {
+        let effect = target.plan(for: mode)?.effect ?? String(localized: "Only a full clean is safe for this location.")
+        return estimate == .unknown ? "\(effect)\n\n\(String(localized: "Size unknown"))" : effect
+    }
+
     var body: some View {
         Button(action: ask) {
             VStack(spacing: 1) {
@@ -25,7 +31,8 @@ struct CleanupModeButton: View {
                 case .unavailable:
                     Text("Not available")
                 case .unknown:
-                    Text("Size unknown")
+                    Label("Size unknown", systemImage: "questionmark.circle")
+                        .labelStyle(.iconOnly)
                 case .bytes(let bytes):
                     Text(bytes, format: .byteCount(style: .file))
                         .monospacedDigit()
@@ -38,7 +45,7 @@ struct CleanupModeButton: View {
         .buttonStyle(.bordered)
         .tint(mode == .full ? .orange : nil)
         .disabled(!isEnabled)
-        .help(target.plan(for: mode)?.effect ?? String(localized: "Only a full clean is safe for this location."))
+        .help(help)
         .accessibilityInputLabels([Text(verbatim: "\(mode.title) \(target.name)")])
     }
 
