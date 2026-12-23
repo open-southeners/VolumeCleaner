@@ -17,11 +17,16 @@ public enum CleanupEstimate: Sendable, Equatable {
 public struct TargetStatus: Sendable, Equatable {
     /// Whether any of its locations exists.
     public var isPresent: Bool
-    public var totalSize: Int64
+    /// Size of each location that exists, by its real absolute path.
+    public var sizes: [String: Int64]
     /// Where the owning tool is installed, if it is.
     public var toolPath: String?
     public var conservative: CleanupEstimate
     public var full: CleanupEstimate
+
+    public var totalSize: Int64 {
+        sizes.values.reduce(0, +)
+    }
 
     public func estimate(for mode: CleanupMode) -> CleanupEstimate {
         switch mode {
@@ -78,9 +83,13 @@ public struct CleanupEngine: Sendable {
         var totals: [String: Int64] = [:]
         let conservative = await estimate(target.conservative, totals: &totals)
         let full = await estimate(target.full, totals: &totals)
+        var sizes: [String: Int64] = [:]
+        for path in existing {
+            sizes[PathUtilities.resolve(path)] = total(of: path, totals: &totals)
+        }
         return TargetStatus(
             isPresent: !existing.isEmpty,
-            totalSize: existing.reduce(0) { $0 + total(of: $1, totals: &totals) },
+            sizes: sizes,
             toolPath: toolPath,
             conservative: conservative,
             full: full

@@ -33,6 +33,7 @@ has a language picker). The same engine powers `vclean`, a command-line tool in 
 - Show in Finder and Move to Trash from the context menu
 
 ### Caches & Tools
+- A coloured bar of the startup disk: how much each kind of cache takes, everything else, and free space
 - Known locations (npm, Yarn, pnpm, Bun, Composer, Homebrew, CocoaPods, pip, SwiftPM, Go, Cargo, Gradle, Maven,
   Docker, Apple's `container`, Xcode, simulators, Playwright and more) with their size on disk
 - Caches of Safari, Chrome, Edge, Firefox, Brave, Arc, Opera and Vivaldi, never their history, cookies or passwords

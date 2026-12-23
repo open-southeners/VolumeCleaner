@@ -76,6 +76,16 @@ final class CleanupModel {
         statuses.values.reduce(0) { $0 + ($1.estimate(for: mode).bytes ?? 0) }
     }
 
+    /// The measured locations of each category, by absolute path.
+    var measuredSizes: [CleanupCategory: [String: Int64]] {
+        var sizes: [CleanupCategory: [String: Int64]] = [:]
+        for target in targets + [projectTarget].compactMap({ $0 }) {
+            guard let status = statuses[target.id] else { continue }
+            sizes[target.category, default: [:]].merge(status.sizes) { max($0, $1) }
+        }
+        return sizes
+    }
+
     /// Measures every location again. Results arrive one by one.
     func refreshAll() {
         refreshTask?.cancel()

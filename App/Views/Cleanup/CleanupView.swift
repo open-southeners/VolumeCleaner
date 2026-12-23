@@ -11,6 +11,13 @@ struct CleanupView: View {
         List {
             Section {
                 CleanupSummary(cleanup: cleanup)
+                if let volume = model.volumes.first(where: \.isBootVolume) {
+                    VolumeUsageBar(
+                        volume: volume,
+                        usage: VolumeUsage(of: volume, mounted: model.volumes, sizes: cleanup.measuredSizes)
+                    )
+                    .padding(.vertical, 4)
+                }
             }
             ForEach(CleanupCategory.allCases, id: \.self) { category in
                 let targets = cleanup.targets(in: category)
@@ -32,15 +39,21 @@ struct CleanupView: View {
                     .help("Also list tools and caches that are not on this Mac")
             }
             ToolbarItem(placement: .primaryAction) {
-                Button("Refresh", systemImage: "arrow.clockwise", action: cleanup.refreshAll)
+                Button("Refresh", systemImage: "arrow.clockwise", action: refresh)
                     .disabled(cleanup.isRefreshing)
             }
         }
         .sheet(item: $request, content: CleanupConfirmationSheet.init)
         .task {
             if !cleanup.hasMeasuredCatalog {
-                cleanup.refreshAll()
+                refresh()
             }
         }
+    }
+
+    /// Free space and the locations are read together, so the bar adds up.
+    private func refresh() {
+        model.reloadVolumes()
+        model.cleanup.refreshAll()
     }
 }
