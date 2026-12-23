@@ -215,6 +215,29 @@ import Testing
 }
 
 @Suite(.englishText) struct CatalogTests {
+    /// MCP browser profiles hold sign-ins and break when half deleted.
+    @Test func unusedMCPBrowserProfilesGoWholeAndUsedOnesStayWhole() async throws {
+        let fixture = try Fixture()
+        let profiles = "Library/Caches/ms-playwright-mcp"
+        try fixture.file("\(profiles)/mcp-chrome-old/Default/Cookies")
+        try fixture.file("\(profiles)/mcp-chrome-old/Default/Cache/data", bytes: 100 * 1024)
+        try fixture.file("\(profiles)/mcp-chrome-new/Default/Cookies")
+        try fixture.file("\(profiles)/mcp-chrome-new/Default/Cache/data", usedRecently: true)
+        try fixture.file(".cache/chrome-devtools-mcp/chrome-profile/Default/Cookies")
+        let target = try #require(CleanupCatalog.target(withID: "mcp-browsers"))
+        let engine = CleanupEngine(context: fixture.laterContext())
+
+        let unused = await engine.clean(target, mode: .conservative)
+
+        #expect(unused.succeeded)
+        #expect(!fixture.exists("\(profiles)/mcp-chrome-old"))
+        #expect(!fixture.exists(".cache/chrome-devtools-mcp/chrome-profile"))
+        #expect(fixture.exists("\(profiles)/mcp-chrome-new/Default/Cookies"))
+
+        #expect(await engine.clean(target, mode: .full).succeeded)
+        #expect(!fixture.exists("\(profiles)/mcp-chrome-new"))
+    }
+
     @Test func idsAreUniqueAndEveryPathIsUnderHome() {
         let ids = CleanupCatalog.all.map(\.id)
         #expect(Set(ids).count == ids.count)

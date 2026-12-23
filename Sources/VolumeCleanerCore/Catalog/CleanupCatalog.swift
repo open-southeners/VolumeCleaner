@@ -317,8 +317,8 @@ public enum CleanupCatalog {
 
     // MARK: - AI coding agents
 
-    // Conversation history is the exception to "can be downloaded or rebuilt":
-    // each effect says that removed conversations can no longer be resumed.
+    // Conversation history and browser profiles are the exceptions to "can be
+    // downloaded or rebuilt": each effect says what is lost with them.
     private static let aiAgents: [CleanupTarget] = [
         // Each project folder holds a transcript and a folder per conversation,
         // next to the project's `memory`, which is never removed.
@@ -388,6 +388,29 @@ public enum CleanupCatalog {
                     .files(.removeUnused("~/.cache/opencode", .items(depth: 1))),
                 ],
                 effect: localized("Removes snapshots of projects not worked on recently, old logs and unused provider packages.")
+            )
+        ),
+        // Whole browser profiles, sign-ins included, not caches: Playwright MCP
+        // makes one per workspace and never deletes them, Chrome DevTools MCP
+        // one per Chrome channel. Half a profile is broken, so each is all or
+        // nothing. Other MCP servers have no common place for their data.
+        CleanupTarget(
+            id: "mcp-browsers", name: localized("MCP browser profiles"), category: .aiAgents, ecosystem: nil,
+            summary: localized("Browser profiles that Playwright MCP and Chrome DevTools MCP create for agents, with their caches, cookies and sign-ins."),
+            paths: ["~/Library/Caches/ms-playwright-mcp", "~/.cache/chrome-devtools-mcp"],
+            full: CleanupPlan(
+                [
+                    .files(.removeContents("~/Library/Caches/ms-playwright-mcp")),
+                    .files(.removeContents("~/.cache/chrome-devtools-mcp")),
+                ],
+                effect: localized("Removes every profile, so agents are signed out of all sites in those browsers. Your own browser is not affected. Close the browsers agents opened first.")
+            ),
+            conservative: CleanupPlan(
+                [
+                    .files(.removeUnused("~/Library/Caches/ms-playwright-mcp", .items(depth: 1))),
+                    .files(.removeUnused("~/.cache/chrome-devtools-mcp", .items(depth: 1))),
+                ],
+                effect: localized("Removes profiles that have not been used recently, along with any sign-ins made in them. Your own browser is not affected.")
             )
         ),
     ]

@@ -1445,6 +1445,46 @@
         }
       }
     },
+    "Browser profiles that Playwright MCP and Chrome DevTools MCP create for agents, with their caches, cookies and sign-ins." : {
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perfils de navegador que Playwright MCP i Chrome DevTools MCP creen per als agents, amb les seves memòries cau, galetes i sessions iniciades."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Browserprofile, die Playwright MCP und Chrome DevTools MCP für Agenten anlegen, mit Caches, Cookies und Anmeldungen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perfiles de navegador que Playwright MCP y Chrome DevTools MCP crean para los agentes, con sus cachés, cookies y sesiones iniciadas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profils de navigateur créés par Playwright MCP et Chrome DevTools MCP pour les agents, avec leurs caches, cookies et connexions."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profili browser che Playwright MCP e Chrome DevTools MCP creano per gli agenti, con cache, cookie e accessi effettuati."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perfis de navegador que o Playwright MCP e o Chrome DevTools MCP criam para os agentes, com seus caches, cookies e logins."
+          }
+        }
+      }
+    },
     "Browser test runtimes" : {
       "localizations" : {
         "ca" : {
@@ -4067,6 +4107,46 @@
         }
       }
     },
+    "MCP browser profiles" : {
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perfils de navegador d’MCP"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MCP-Browserprofile"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perfiles de navegador de MCP"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profils de navigateur MCP"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profili browser MCP"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perfis de navegador do MCP"
+          }
+        }
+      }
+    },
     "No full cleanup exists for %@" : {
       "localizations" : {
         "ca" : {
@@ -5437,6 +5517,46 @@
         }
       }
     },
+    "Removes every profile, so agents are signed out of all sites in those browsers. Your own browser is not affected. Close the browsers agents opened first." : {
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina tots els perfils, així que es tanquen les sessions dels agents a tots els llocs web en aquests navegadors. El teu navegador no es veu afectat. Tanca primer els navegadors que han obert els agents."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entfernt alle Profile; Agenten sind danach in diesen Browsern bei allen Websites abgemeldet. Dein eigener Browser ist nicht betroffen. Schließe zuerst die von Agenten geöffneten Browser."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina todos los perfiles, así que se cierran las sesiones de los agentes en todos los sitios web en esos navegadores. Tu navegador no se ve afectado. Cierra antes los navegadores que hayan abierto los agentes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprime tous les profils ; les agents sont déconnectés de tous les sites dans ces navigateurs. Votre propre navigateur n’est pas concerné. Fermez d’abord les navigateurs ouverts par les agents."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimuove tutti i profili, quindi gli agenti vengono disconnessi da tutti i siti in quei browser. Il tuo browser non viene toccato. Chiudi prima i browser aperti dagli agenti."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove todos os perfis, então os agentes são desconectados de todos os sites nesses navegadores. O seu navegador não é afetado. Feche antes os navegadores abertos pelos agentes."
+          }
+        }
+      }
+    },
     "Removes every snapshot, so changes made in past conversations can no longer be undone from OpenCode. Provider packages are downloaded again when next needed. Quit OpenCode first." : {
       "localizations" : {
         "ca" : {
@@ -5713,6 +5833,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Remove pacotes aos quais nenhum projeto neste Mac se refere mais."
+          }
+        }
+      }
+    },
+    "Removes profiles that have not been used recently, along with any sign-ins made in them. Your own browser is not affected." : {
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina els perfils que no s’han utilitzat recentment, juntament amb les sessions que s’hi hagin iniciat. El teu navegador no es veu afectat."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entfernt Profile, die länger nicht verwendet wurden, samt den darin vorgenommenen Anmeldungen. Dein eigener Browser ist nicht betroffen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina los perfiles que no se han usado recientemente, junto con las sesiones iniciadas en ellos. Tu navegador no se ve afectado."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprime les profils qui n’ont pas été utilisés récemment, ainsi que les connexions qui y ont été faites. Votre propre navigateur n’est pas concerné."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimuove i profili non utilizzati di recente, insieme agli accessi effettuati al loro interno. Il tuo browser non viene toccato."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove os perfis que não foram usados recentemente, junto com os logins feitos neles. O seu navegador não é afetado."
           }
         }
       }

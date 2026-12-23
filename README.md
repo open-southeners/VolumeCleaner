@@ -35,6 +35,7 @@ has a language picker). The same engine powers `vclean`, a command-line tool in 
 ### Caches & Tools
 - Known locations (npm, Yarn, pnpm, Bun, Composer, Homebrew, CocoaPods, pip, SwiftPM, Go, Cargo, Gradle, Maven,
   Docker, Apple's `container`, Xcode, simulators, Playwright and more) with their size on disk
+- Browser profiles that Playwright MCP and Chrome DevTools MCP leave behind, sign-ins included
 - **Unused** cleanup removes only what has not been used for a while (30 days by default); **Full**
   removes everything that can be downloaded or rebuilt. Both show what they would free before you run them,
   and the numbers update when a cleanup finishes
