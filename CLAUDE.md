@@ -1,0 +1,5 @@
+- Never edit `VolumeCleaner.xcodeproj` by hand; edit `project.yml` and run `xcodegen generate`.
+- Tests must only use their own temporary folders via `Fixture` and a fake command runner, never real tools or paths.
+- Do not edit `CHANGELOG.md`; put the change in the pull request's Release note instead.
+- To change dependencies, run `scripts/update-packages.sh` and commit the regenerated `App/Resources/ThirdPartyNotices.txt` with `App/Package.resolved`.
+- Use `--dry-run` with `vclean` when trying a cleanup by hand, never a real home folder or cache.
