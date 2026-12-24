@@ -12,7 +12,7 @@ options:
 settings:
   base:
     # The app's version, and the only place it is set. Release tags must match it.
-    MARKETING_VERSION: "0.1.0"
+    MARKETING_VERSION: "0.2.0"
     # Sparkle compares CFBundleVersion to decide whether a release is newer, so the build
     # number follows the version.
     CURRENT_PROJECT_VERSION: $(MARKETING_VERSION)
